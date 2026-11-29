@@ -7,8 +7,8 @@ window.JOHNNYYES = {
   // "https://formsubmit.co/ajax/your-random-alias".
   formEndpoint: "https://formsubmit.co/ajax/info@johnnyyes.com.au",
   email: "info@johnnyyes.com.au",
-  smsNumber: "0415699319",
-  phoneDisplay: "0415 699 319",
+  smsNumber: "0493931508",
+  phoneDisplay: "0493 931 508",
   website: "https://www.johnnyyes.com.au",
   tradeUrl: "https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J"
 };

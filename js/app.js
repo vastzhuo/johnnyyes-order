@@ -375,7 +375,7 @@
 
   function buildSms(order) {
     const body = encodeURIComponent(buildOrderText(order));
-    const number = cfg.smsNumber || "0415699319";
+    const number = cfg.smsNumber || "0493931508";
     const ua = navigator.userAgent || "";
     const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     return ios ? `sms:${number}&body=${body}` : `sms:${number}?body=${body}`;
@@ -597,15 +597,8 @@
       notes: order.notes || "None",
       preferred_delivery_date: order.deliveryDateLabel,
       line_items: lineItemsText(order),
-      subtotal: money(order.subtotal) + " AUD",
-      items: order.items.map((item) => ({
-        sku: item.sku,
-        name: item.name,
-        option: item.option || "",
-        qty: item.qty,
-        unit_price: item.unitPrice,
-        line_total: item.lineTotal
-      }))
+      item_count: String(order.items.reduce((sum, item) => sum + Number(item.qty), 0)),
+      subtotal: money(order.subtotal) + " AUD"
     };
   }
 
@@ -797,7 +790,18 @@
       if (JSON.stringify(readCart()) !== JSON.stringify(cleaned)) writeCart(cleaned);
       renderCatalogue();
     } catch (error) {
-      $("catalogue").innerHTML = `<p class="notice">The catalogue could not be loaded. Call Johnny on <a href="tel:0415699319">${esc(cfg.phoneDisplay || "0415 699 319")}</a> or email <a href="mailto:${esc(cfg.email || "info@johnnyyes.com.au")}">${esc(cfg.email || "info@johnnyyes.com.au")}</a>.</p>`;
+      const notice = document.createElement("p");
+      notice.className = "notice";
+      notice.append("The catalogue could not be loaded. Call Johnny on ");
+      const phone = document.createElement("a");
+      phone.href = "tel:" + String(cfg.smsNumber || "0493931508").replace(/\D/g, "");
+      phone.textContent = cfg.phoneDisplay || "0493 931 508";
+      const mail = document.createElement("a");
+      const emailAddress = cfg.email || "info@johnnyyes.com.au";
+      mail.href = "mailto:" + emailAddress;
+      mail.textContent = emailAddress;
+      notice.append(phone, " or email ", mail, ".");
+      $("catalogue").replaceChildren(notice);
     }
     applyView(false);
     const hash = location.hash.replace(/^#/, "");

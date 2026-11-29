@@ -8,6 +8,19 @@
   let bySku = new Map();
 
   const $ = (id) => document.getElementById(id);
+  const t = (key) => (window.JYi18n ? JYi18n.t(key) : key);
+  const tf = (key, vars) => (window.JYi18n ? JYi18n.tf(key, vars) : key);
+  const vp = (product) => (window.JYi18n ? JYi18n.product(product) : product);
+  const vc = (category) => (window.JYi18n ? JYi18n.category(category) : category);
+
+  function paymentLabel(value) {
+    const keys = {
+      "Bank transfer": "pay.bank",
+      "Cash on delivery": "pay.cod",
+      "Pay on invoice": "pay.invoice"
+    };
+    return keys[value] ? t(keys[value]) : value;
+  }
 
   function esc(value) {
     return String(value ?? "")
@@ -131,7 +144,7 @@
     const count = cartCount(cart);
     const view = currentView();
     $("cart-count").textContent = String(count);
-    $("cart-link").setAttribute("aria-label", "Cart, " + count + (count === 1 ? " item" : " items"));
+    $("cart-link").setAttribute("aria-label", tf("cart.aria", { n: count }));
     const showBar = count > 0 && view === "shop";
     $("cart-bar").hidden = !showBar;
     document.body.classList.toggle("has-cart-bar", showBar);
@@ -155,9 +168,9 @@
     }
     document.body.classList.toggle("is-confirm", name === "confirm");
     const titles = {
-      shop: "Johnny Yes Online Order",
-      cart: "Your order | Johnny Yes",
-      checkout: "Checkout | Johnny Yes"
+      shop: t("title.shop"),
+      cart: t("title.cart"),
+      checkout: t("title.checkout")
     };
     if (titles[name]) document.title = titles[name];
     if (name === "confirm") renderConfirm();
@@ -172,37 +185,41 @@
       const choices = (option.choices || [])
         .map((choice) => `<option value="${esc(choice)}">${esc(choice)}</option>`)
         .join("");
-      return `<label class="option">${esc(option.label)}
-        <span class="hint">Same price for each option.</span>
+      const label = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
+      return `<label class="option">${esc(label)}
+        <span class="hint">${esc(t("option.same"))}</span>
         <select data-option>${choices}</select>
       </label>`;
     }
-    return `<label class="option">${esc(option.label)}
-      <span class="hint">Optional. Same price either way.</span>
-      <input data-option type="text" maxlength="80" placeholder="${esc(option.placeholder || "")}">
+    const label = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
+    const placeholder = window.JYi18n ? JYi18n.optionPlaceholder(option.placeholder || "") : (option.placeholder || "");
+    return `<label class="option">${esc(label)}
+      <span class="hint">${esc(t("option.optional"))}</span>
+      <input data-option type="text" maxlength="80" placeholder="${esc(placeholder)}">
     </label>`;
   }
 
   function renderCard(product) {
+    const view = vp(product);
     return `<article class="card" data-sku="${esc(product.sku)}">
-      <img src="${esc(product.image)}" alt="${esc(product.name)}" width="320" height="320">
+      <img src="${esc(product.image)}" alt="${esc(view.name)}" width="320" height="320">
       <div class="card-body">
         <div class="card-top">
           <span class="badge">${esc(product.number)}</span>
-          <p class="price">${money(product.price)} <abbr title="Australian dollars">AUD</abbr></p>
+          <p class="price">${money(product.price)} <abbr title="${esc(t("card.aud"))}">AUD</abbr></p>
         </div>
-        <h3>${esc(product.name)}</h3>
-        <p class="spec">${esc(product.spec).replace(/\n/g, "<br>")}</p>
-        ${product.description ? `<p class="description">${esc(product.description)}</p>` : ""}
-        <p class="sku">SKU · ${esc(product.sku)}</p>
+        <h3>${esc(view.name)}</h3>
+        <p class="spec">${esc(view.spec).replace(/\n/g, "<br>")}</p>
+        ${view.description ? `<p class="description">${esc(view.description)}</p>` : ""}
+        <p class="sku">${esc(t("card.sku"))} · ${esc(product.sku)}</p>
         ${renderOption(product)}
         <div class="card-actions">
-          <div class="qty" role="group" aria-label="Quantity for ${esc(product.name)}">
-            <button type="button" data-action="dec" aria-label="Decrease quantity">−</button>
-            <input data-qty type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-            <button type="button" data-action="inc" aria-label="Increase quantity">+</button>
+          <div class="qty" role="group" aria-label="${esc(tf("qty.for", { name: view.name }))}">
+            <button type="button" data-action="dec" aria-label="${esc(t("qty.dec"))}">−</button>
+            <input data-qty type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(t("qty.label"))}">
+            <button type="button" data-action="inc" aria-label="${esc(t("qty.inc"))}">+</button>
           </div>
-          <button type="button" class="btn btn-primary" data-action="add">Add to order</button>
+          <button type="button" class="btn btn-primary" data-action="add">${esc(t("card.add"))}</button>
         </div>
       </div>
     </article>`;
@@ -210,16 +227,17 @@
 
   function renderCatalogue() {
     $("category-nav").innerHTML = categories
-      .map((category) => `<a class="chip" href="#cat-${esc(category.id)}">${esc(category.name)}</a>`)
+      .map((category) => `<a class="chip" href="#cat-${esc(category.id)}">${esc(vc(category).name)}</a>`)
       .join("");
     $("catalogue").innerHTML = categories.map((category) => {
+      const shown = vc(category);
       const items = products
         .filter((product) => product.category === category.id)
         .slice()
         .sort((a, b) => a.number.localeCompare(b.number));
       return `<section class="category" id="cat-${esc(category.id)}">
-        <h2>${esc(category.name)}</h2>
-        <p class="category-summary">${esc(category.summary)}</p>
+        <h2>${esc(shown.name)}</h2>
+        <p class="category-summary">${esc(shown.summary)}</p>
         <div class="grid">${items.map(renderCard).join("")}</div>
       </section>`;
     }).join("");
@@ -248,6 +266,7 @@
     if (empty) return;
     for (const item of cart) {
       const product = bySku.get(item.sku);
+      const view = vp(product);
       const lineTotal = Number(product.price) * item.qty;
       const article = document.createElement("article");
       article.className = "cart-line";
@@ -259,10 +278,10 @@
 
       const body = document.createElement("div");
       const heading = document.createElement("h3");
-      heading.textContent = product.number + " · " + product.name;
+      heading.textContent = product.number + " · " + view.name;
       const meta = document.createElement("p");
       meta.className = "line-meta";
-      meta.textContent = "SKU · " + product.sku + " · " + money(product.price) + " each";
+      meta.textContent = t("card.sku") + " · " + product.sku + " · " + money(product.price) + " " + t("card.each");
       body.append(heading, meta);
       if (item.option) {
         const option = document.createElement("p");
@@ -276,11 +295,11 @@
       const qty = document.createElement("div");
       qty.className = "qty";
       qty.setAttribute("role", "group");
-      qty.setAttribute("aria-label", "Quantity for " + product.name);
+      qty.setAttribute("aria-label", tf("qty.for", { name: view.name }));
       const dec = document.createElement("button");
       dec.type = "button";
       dec.dataset.action = "dec";
-      dec.setAttribute("aria-label", "Decrease quantity");
+      dec.setAttribute("aria-label", t("qty.dec"));
       dec.textContent = "−";
       const input = document.createElement("input");
       input.type = "number";
@@ -288,19 +307,19 @@
       input.max = "99";
       input.value = String(item.qty);
       input.inputMode = "numeric";
-      input.setAttribute("aria-label", "Quantity");
+      input.setAttribute("aria-label", t("qty.label"));
       input.dataset.qty = "";
       const inc = document.createElement("button");
       inc.type = "button";
       inc.dataset.action = "inc";
-      inc.setAttribute("aria-label", "Increase quantity");
+      inc.setAttribute("aria-label", t("qty.inc"));
       inc.textContent = "+";
       qty.append(dec, input, inc);
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove";
       remove.dataset.action = "remove";
-      remove.textContent = "Remove";
+      remove.textContent = t("card.remove");
       const total = document.createElement("span");
       total.className = "line-total";
       total.textContent = money(lineTotal);
@@ -317,7 +336,7 @@
     summary.replaceChildren();
     if (!cart.length) {
       const empty = document.createElement("p");
-      empty.textContent = "Your order is empty.";
+      empty.textContent = t("checkout.empty");
       summary.append(empty);
       return;
     }
@@ -325,10 +344,11 @@
     list.className = "lines";
     for (const item of cart) {
       const product = bySku.get(item.sku);
+      const view = vp(product);
       const lineTotal = Number(product.price) * item.qty;
       const li = document.createElement("li");
       const label = document.createElement("span");
-      label.textContent = product.number + " " + product.name + (item.option ? " (" + item.option + ")" : "") + " × " + item.qty;
+      label.textContent = product.number + " " + view.name + (item.option ? " (" + item.option + ")" : "") + " × " + item.qty;
       const amount = document.createElement("span");
       amount.textContent = money(lineTotal);
       li.append(label, amount);
@@ -337,14 +357,25 @@
     const subtotal = document.createElement("p");
     subtotal.className = "subtotal";
     const subtotalLabel = document.createElement("span");
-    subtotalLabel.textContent = "Subtotal";
+    subtotalLabel.textContent = t("cart.subtotal");
     const subtotalValue = document.createElement("strong");
     subtotalValue.textContent = money(cartSubtotal(cart)) + " AUD";
     subtotal.append(subtotalLabel, subtotalValue);
     const note = document.createElement("p");
     note.className = "fine";
-    note.textContent = "Melbourne metro delivery. Johnny confirms the final total and delivery. Payment is arranged offline.";
+    note.textContent = t("checkout.note");
     summary.append(list, subtotal, note);
+  }
+
+  function formatDateLocale(iso) {
+    const parts = iso.split("-").map(Number);
+    if (parts.length !== 3 || parts.some((part) => !part)) return iso;
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    const code = window.JYi18n ? JYi18n.lang() : "en";
+    const locale = { hi: "hi-IN", ar: "ar", "zh-Hans": "zh-CN" }[code] || "en-AU";
+    const options = { day: "numeric", month: "long", year: "numeric" };
+    if (locale === "ar") options.numberingSystem = "latn";
+    return date.toLocaleDateString(locale, options);
   }
 
   function formatDate(iso) {
@@ -354,31 +385,43 @@
     return date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
   }
 
+  function customerDate(order) {
+    if (order.deliveryDate && window.JYi18n && JYi18n.lang() !== "en") return formatDateLocale(order.deliveryDate);
+    if (order.deliveryDate) return formatDate(order.deliveryDate);
+    if (order.deliveryDateLabel && order.deliveryDateLabel !== "Not specified") return order.deliveryDateLabel;
+    return t("details.notSpecified");
+  }
+
+  function displayName(item) {
+    const product = item && bySku.get(item.sku);
+    return product ? vp(product).name : (item && item.name) || "";
+  }
+
   function buildOrderText(order) {
     const lines = [
-      `Johnny Yes order ${order.reference}`,
-      "Retail order. Payment is arranged offline. There is no card payment on this site.",
-      "Johnny confirms the final total and delivery.",
+      tf("order.title", { ref: order.reference }),
+      t("order.retail"),
+      t("order.confirms"),
       "",
-      `Business: ${order.business}`,
-      `Contact: ${order.contact}`,
-      `Phone: ${order.phone}`,
-      `Email: ${order.email}`,
-      "Delivery: Melbourne metro",
-      `Address: ${order.address}`,
-      `Preferred delivery date: ${order.deliveryDateLabel}`,
-      `Payment: ${order.payment}`,
-      `Notes: ${order.notes || "None"}`,
+      t("order.business") + " " + order.business,
+      t("order.contact") + " " + order.contact,
+      t("order.phone") + " " + order.phone,
+      t("order.email") + " " + order.email,
+      t("order.delivery") + " " + t("details.metro"),
+      t("order.address") + " " + order.address,
+      t("order.date") + " " + customerDate(order),
+      t("order.payment") + " " + paymentLabel(order.payment),
+      t("order.notes") + " " + (order.notes || t("details.none")),
       "",
-      "Items"
+      t("order.items")
     ];
     for (const item of order.items) {
       const option = item.option ? ` (${item.option})` : "";
-      lines.push(`${item.number} ${item.sku} ${item.name}${option} x${item.qty} @ ${money(item.unitPrice)} = ${money(item.lineTotal)}`);
+      lines.push(`${item.number} ${item.sku} ${displayName(item)}${option} x${item.qty} @ ${money(item.unitPrice)} = ${money(item.lineTotal)}`);
     }
     lines.push("");
-    lines.push(`Subtotal: ${money(order.subtotal)} AUD`);
-    lines.push("Public retail prices. Johnny confirms the final total and delivery.");
+    lines.push(t("order.subtotal") + " " + money(order.subtotal) + " AUD");
+    lines.push(t("order.footer"));
     return lines.join("\n");
   }
 
@@ -428,6 +471,7 @@
       phone: clip(order.phone, 40),
       email: clip(order.email, 120),
       address: clip(order.address, 240),
+      deliveryDate: /^\d{4}-\d{2}-\d{2}$/.test(order.deliveryDate || "") ? order.deliveryDate : "",
       deliveryDateLabel: clip(order.deliveryDateLabel, 40) || "Not specified",
       payment: payments.includes(order.payment) ? order.payment : "",
       notes: clip(order.notes, 500),
@@ -442,15 +486,15 @@
     const root = $("order-details");
     root.replaceChildren();
     const rows = [
-      ["Business", order.business],
-      ["Contact", order.contact],
-      ["Phone", order.phone],
-      ["Email", order.email],
-      ["Delivery", "Melbourne metro"],
-      ["Address", order.address],
-      ["Preferred delivery date", order.deliveryDateLabel],
-      ["Payment", order.payment],
-      ["Notes", order.notes || "None"]
+      [t("details.business"), order.business],
+      [t("details.contact"), order.contact],
+      [t("details.phone"), order.phone],
+      [t("details.email"), order.email],
+      [t("details.delivery"), t("details.metro")],
+      [t("details.address"), order.address],
+      [t("details.date"), customerDate(order)],
+      [t("details.payment"), paymentLabel(order.payment)],
+      [t("details.notes"), order.notes || t("details.none")]
     ];
     const list = document.createElement("dl");
     for (const [label, value] of rows) {
@@ -463,13 +507,13 @@
       list.append(row);
     }
     const heading = document.createElement("h2");
-    heading.textContent = "Items";
+    heading.textContent = t("details.items");
     const items = document.createElement("ul");
     items.className = "lines";
     for (const item of order.items) {
       const li = document.createElement("li");
       const label = document.createElement("span");
-      label.textContent = item.number + " " + item.sku + " " + item.name + (item.option ? " (" + item.option + ")" : "") + " × " + item.qty;
+      label.textContent = item.number + " " + item.sku + " " + displayName(item) + (item.option ? " (" + item.option + ")" : "") + " × " + item.qty;
       const amount = document.createElement("span");
       amount.textContent = money(item.lineTotal);
       li.append(label, amount);
@@ -478,13 +522,13 @@
     const subtotal = document.createElement("p");
     subtotal.className = "subtotal";
     const subtotalLabel = document.createElement("span");
-    subtotalLabel.textContent = "Subtotal";
+    subtotalLabel.textContent = t("details.subtotal");
     const subtotalValue = document.createElement("strong");
     subtotalValue.textContent = money(order.subtotal) + " AUD";
     subtotal.append(subtotalLabel, subtotalValue);
     const note = document.createElement("p");
     note.className = "fine";
-    note.textContent = "Public retail prices. Johnny confirms the final total and delivery. There is no card payment on this site.";
+    note.textContent = t("details.note");
     root.append(list, heading, items, subtotal, note);
   }
 
@@ -493,25 +537,25 @@
     const kicker = $("confirm-kicker");
     if (!order || !status) return;
     if (order.formResult === "sending") {
-      if (kicker) kicker.textContent = "Sending order";
-      status.textContent = "Sending your order to Johnny…";
+      if (kicker) kicker.textContent = t("confirm.sending");
+      status.textContent = t("confirm.status.sending");
     } else if (order.formResult === "sent") {
-      if (kicker) kicker.textContent = "Order received";
-      status.textContent = "Your order was received. Johnny will confirm the final total and delivery. Nothing has been charged on this site. Email, text, and copy below are there if you want another copy.";
+      if (kicker) kicker.textContent = t("confirm.sent");
+      status.textContent = t("confirm.status.sent");
     } else if (order.formResult === "failed") {
-      if (kicker) kicker.textContent = "Order not sent";
-      status.textContent = "The order could not be sent. You may be offline, or the form service did not accept it. Use Email, Text, or Copy below to send this order to Johnny. Nothing has been charged.";
+      if (kicker) kicker.textContent = t("confirm.failed");
+      status.textContent = t("confirm.status.failed");
     } else {
-      if (kicker) kicker.textContent = "Order prepared";
-      status.textContent = "This order stays on this device until you send it. Email, text, or copy it to Johnny. Nothing has been charged, and there is no card payment on this site.";
+      if (kicker) kicker.textContent = t("confirm.prepared");
+      status.textContent = t("confirm.status.prepared");
     }
   }
 
   function renderConfirm() {
     const order = safeOrder(readOrder());
     if (!order || !order.reference) return;
-    document.title = "Order " + order.reference + " | Johnny Yes";
-    $("order-reference").textContent = "Order " + order.reference;
+    document.title = tf("title.confirm", { ref: order.reference });
+    $("order-reference").textContent = tf("confirm.heading", { ref: order.reference });
     const copyStatus = $("copy-status");
     if (copyStatus) {
       copyStatus.textContent = "";
@@ -535,7 +579,7 @@
       return;
     }
     box.hidden = false;
-    box.innerHTML = `<p>Please fix the following:</p><ul>${errors.map((error) => `<li>${esc(error[1])}</li>`).join("")}</ul>`;
+    box.innerHTML = `<p>${esc(t("errors.intro"))}</p><ul>${errors.map((error) => `<li>${esc(error[1])}</li>`).join("")}</ul>`;
     for (const [name] of errors) {
       if (name === "payment") {
         $("payment-field").setAttribute("aria-invalid", "true");
@@ -559,20 +603,20 @@
       payment: payment ? payment.value : ""
     };
     const errors = [];
-    if (!data.business) errors.push(["business", "Enter the business or shop name."]);
-    if (!data.contact) errors.push(["contact", "Enter a contact name."]);
-    if (data.phone.replace(/\D/g, "").length < 8) errors.push(["phone", "Enter a phone number."]);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.push(["email", "Enter a valid email address."]);
-    if (data.address.length < 8) errors.push(["address", "Enter the Melbourne metro delivery address."]);
+    if (!data.business) errors.push(["business", t("err.business")]);
+    if (!data.contact) errors.push(["contact", t("err.contact")]);
+    if (data.phone.replace(/\D/g, "").length < 8) errors.push(["phone", t("err.phone")]);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.push(["email", t("err.email")]);
+    if (data.address.length < 8) errors.push(["address", t("err.address")]);
     if (data.deliveryDate) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const chosen = new Date(data.deliveryDate + "T00:00:00");
       if (Number.isNaN(chosen.getTime()) || chosen < today) {
-        errors.push(["deliveryDate", "Choose today or a future delivery date, or leave it blank."]);
+        errors.push(["deliveryDate", t("err.date")]);
       }
     }
-    if (!data.payment) errors.push(["payment", "Choose how you would like to pay."]);
+    if (!data.payment) errors.push(["payment", t("err.payment")]);
     return { data, errors };
   }
 
@@ -675,8 +719,8 @@
         const option = optionEl ? optionEl.value.trim() : "";
         addLine(card.dataset.sku, option, clamp(qtyInput.value));
         qtyInput.value = "1";
-        button.textContent = "Added";
-        window.setTimeout(() => { button.textContent = "Add to order"; }, 900);
+        button.textContent = t("card.added");
+        window.setTimeout(() => { button.textContent = t("card.add"); }, 900);
       }
     });
 
@@ -716,7 +760,7 @@
       const form = event.currentTarget;
       const { data, errors } = validate(form);
       const cart = knownCart();
-      if (!cart.length) errors.unshift(["", "Your order is empty."]);
+      if (!cart.length) errors.unshift(["", t("err.empty")]);
       showErrors(errors);
       if (errors.length) {
         const first = errors[0][0] && form.querySelector(`[name="${errors[0][0]}"]`);
@@ -726,7 +770,7 @@
       }
       const button = $("place-order");
       button.disabled = true;
-      button.textContent = "Sending order…";
+      button.textContent = t("form.sending");
       const items = cart.map((item) => {
         const product = bySku.get(item.sku);
         const lineTotal = Number(product.price) * item.qty;
@@ -762,7 +806,7 @@
         await submitFormEndpoint(order);
       } finally {
         button.disabled = false;
-        button.textContent = "Place order";
+        button.textContent = t("form.place");
       }
       if (location.hash === "#confirm") applyView(true);
       else location.hash = "#confirm";
@@ -776,8 +820,8 @@
       const current = safeOrder(readOrder());
       if (!current || current.reference !== reference) return;
       $("copy-status").textContent = ok
-        ? "Order copied."
-        : "Could not copy automatically. Select the message below and copy it.";
+        ? t("confirm.copied")
+        : t("confirm.copyFail");
     });
 
     $("print-order").addEventListener("click", () => window.print());
@@ -794,6 +838,13 @@
     const pad = (n) => String(n).padStart(2, "0");
     date.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
     bind();
+    if (window.JYi18n) {
+      await JYi18n.ready;
+      JYi18n.onChange(() => {
+        if (products.length) renderCatalogue();
+        applyView(false);
+      });
+    }
     try {
       const response = await fetch("data/products.json");
       if (!response.ok) throw new Error("status " + response.status);
@@ -807,15 +858,24 @@
     } catch (error) {
       const notice = document.createElement("p");
       notice.className = "notice";
-      notice.append("The catalogue could not be loaded. Call Johnny on ");
       const phone = document.createElement("a");
       phone.href = "tel:" + String(cfg.smsNumber || "0493931508").replace(/\D/g, "");
+      phone.dir = "ltr";
       phone.textContent = cfg.phoneDisplay || "0493 931 508";
       const mail = document.createElement("a");
       const emailAddress = cfg.email || "info@johnnyyes.com.au";
       mail.href = "mailto:" + emailAddress;
       mail.textContent = emailAddress;
-      notice.append(phone, " or email ", mail, ".");
+      const template = t("catalogue.error");
+      const pattern = /\{(phone|email)\}/g;
+      let last = 0;
+      let match;
+      while ((match = pattern.exec(template))) {
+        if (match.index > last) notice.append(template.slice(last, match.index));
+        notice.append(match[1] === "phone" ? phone : mail);
+        last = match.index + match[0].length;
+      }
+      if (last < template.length) notice.append(template.slice(last));
       $("catalogue").replaceChildren(notice);
     }
     applyView(false);

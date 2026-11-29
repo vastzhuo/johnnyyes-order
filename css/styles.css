@@ -12,8 +12,11 @@
   --page: #f8fafc;
   --danger: #b91c1c;
   --shadow: 0 10px 30px rgba(23, 37, 84, 0.08);
-  --header: 84px;
-  font-family: "Open Sans", "Segoe UI", sans-serif;
+  --header: 120px;
+  --font: "Open Sans", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-heading: Roboto, "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans SC", "Open Sans", sans-serif;
+  --font-display: Kanit, "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans SC", Roboto, sans-serif;
+  font-family: var(--font);
   color: var(--ink);
   background: var(--page);
 }
@@ -35,7 +38,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--blue); }
 
 h1, h2, h3 {
-  font-family: Roboto, "Open Sans", sans-serif;
+  font-family: var(--font-heading);
   line-height: 1.2;
   color: var(--navy);
 }
@@ -48,7 +51,7 @@ p { margin: 0.35rem 0; }
 
 .skip {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: -40px;
   background: white;
   padding: 8px 12px;
@@ -83,13 +86,41 @@ p { margin: 0.35rem 0; }
 .logo { width: 132px; height: auto; display: block; }
 
 .header-nav {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px 14px;
   font-weight: 700;
+}
+
+.lang-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--navy);
+  font-size: 0.82rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lang-switch a[aria-current="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
 }
 
 .header-nav a { text-decoration: none; color: var(--navy); }
@@ -105,7 +136,7 @@ p { margin: 0.35rem 0; }
   border: 2px solid transparent;
   background: white;
   color: var(--navy);
-  font-family: Roboto, "Open Sans", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -147,7 +178,7 @@ p { margin: 0.35rem 0; }
 .hero p { max-width: 42rem; color: var(--blue-soft); font-size: 1.05rem; }
 
 .kicker {
-  font-family: Kanit, Roboto, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   font-size: 0.92rem;
@@ -242,13 +273,13 @@ p { margin: 0.35rem 0; }
   border-radius: 8px;
   background: var(--navy);
   color: white;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
 }
 
 .price {
   margin: 0;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.35rem;
   color: var(--navy);
@@ -280,6 +311,7 @@ p { margin: 0.35rem 0; }
 }
 
 .qty {
+  direction: ltr;
   display: inline-flex;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -344,7 +376,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .cart-line h3 { margin-top: 0; }
 .line-meta { color: var(--muted); font-size: 0.92rem; }
 .line-bottom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-.line-total { font-family: Roboto, sans-serif; font-weight: 700; color: var(--navy); }
+.line-total { font-family: var(--font-heading); font-weight: 700; color: var(--navy); }
 .remove {
   background: none;
   border: 0;
@@ -374,7 +406,7 @@ label, legend { font-weight: 700; }
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 .req { color: var(--blue-dark); }
 .optional { color: var(--muted); }
@@ -422,7 +454,7 @@ fieldset {
 }
 
 .form-errors { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
-.form-errors ul { margin: 6px 0 0; padding-left: 18px; }
+.form-errors ul { margin: 6px 0 0; padding-inline-start: 18px; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 
@@ -438,7 +470,7 @@ dd { margin: 0; }
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92rem;
   line-height: 1.45;
 }
@@ -464,7 +496,7 @@ dd { margin: 0; }
 }
 
 .footer-name {
-  font-family: Kanit, Roboto, sans-serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   margin-top: 10px;
 }
@@ -508,7 +540,7 @@ dd { margin: 0; }
   font-size: 1.02rem;
 }
 
-.policy-body ul { padding-left: 1.25rem; }
+.policy-body ul { padding-inline-start: 1.25rem; }
 
 .policy-body a { font-weight: 700; }
 
@@ -554,8 +586,27 @@ body.has-cart-bar { padding-bottom: 68px; }
   .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
 }
 
+.price, .line-total, #cart-subtotal, #bar-total, .subtotal strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sku, a[href^="tel:"], a[href^="mailto:"] { unicode-bidi: isolate; }
+
+html[dir="rtl"] .kicker,
+html[dir="rtl"] .req,
+html[dir="rtl"] .optional { letter-spacing: 0; text-transform: none; }
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: end;
+}
+
 @media (max-width: 720px) {
-  :root { --header: 168px; }
+  :root { --header: 280px; }
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -563,7 +614,7 @@ body.has-cart-bar { padding-bottom: 68px; }
   }
   .logo { width: 132px; }
   .header-nav {
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
     justify-content: flex-start;
   }

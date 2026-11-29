@@ -1,0 +1,438 @@
+{
+  "ui": {
+    "skip": "跳到正文",
+    "logo.alt": "Johnny Yes 汽车轮胎修补用品",
+    "nav.aria": "商店",
+    "lang.label": "语言",
+    "nav.shop": "商店",
+    "nav.backSite": "返回 johnnyyes.com.au",
+    "nav.contact": "联系 Johnny",
+    "nav.cart": "购物车",
+    "kicker": "修补材料 · 工具 · 轮辋服务必需品",
+    "hero.title": "订购轮胎修补和车间用品",
+    "hero.lead": "面向墨尔本车间和零售店的公开零售价。配送范围是墨尔本都会区。",
+    "hero.browse": "浏览产品",
+    "hero.trade": "批发客户？申请批发账户",
+    "trade.note": "本页列出的是零售价。Johnny 审核批发账户后可提供批发价。",
+    "chips.aria": "产品分类",
+    "loading": "正在加载目录…",
+    "cart.title": "你的订单",
+    "cart.empty": "你的订单是空的。",
+    "cart.browse": "浏览目录",
+    "cart.subtotal": "小计",
+    "cart.note": "墨尔本都会区配送的公开零售价。最终总额和配送由 Johnny 确认。",
+    "cart.checkout": "去结账",
+    "checkout.title": "结账",
+    "checkout.lede": "墨尔本都会区配送。付款在线下安排，本站不接受银行卡付款。",
+    "pay.offlineStrong": "付款在线下安排。",
+    "pay.offlineRest": "本站不接受银行卡付款。你发送订单后，Johnny 会确认最终总额和配送。",
+    "form.business": "公司 / 店铺名称",
+    "form.required": "必填",
+    "form.contact": "联系人姓名",
+    "form.phone": "电话",
+    "form.email": "电子邮箱",
+    "form.address": "配送地址（墨尔本都会区）",
+    "form.addressPh": "街道、郊区、VIC 邮编",
+    "form.addressHint": "只配送墨尔本都会区。",
+    "form.date": "希望的配送日期",
+    "form.optional": "选填",
+    "form.notes": "备注",
+    "form.notesPh": "门禁密码、车间时间，或 Johnny 需要知道的事",
+    "pay.legend": "付款方式",
+    "pay.hint": "Johnny 会和你安排付款。本站不接受银行卡付款。",
+    "pay.bank": "银行转账",
+    "pay.cod": "货到付款",
+    "pay.invoice": "凭发票付款",
+    "form.place": "提交订单",
+    "form.placeHint": "按提交订单，把订单发给 Johnny（info@johnnyyes.com.au）。本站不扣款。最终总额和配送由 Johnny 确认。",
+    "form.agree": "提交订单即表示你同意我们的{returns}和{privacy}。",
+    "summary.title": "订单摘要",
+    "summary.edit": "修改订单",
+    "print.banner": "Johnny Yes · 轮胎修补和车间用品 · 0493 931 508 · info@johnnyyes.com.au · 墨尔本都会区配送",
+    "confirm.prepared": "订单已准备",
+    "confirm.email": "给 Johnny 发邮件",
+    "confirm.sms": "给 Johnny 发短信",
+    "confirm.copy": "复制订单",
+    "confirm.print": "打印",
+    "confirm.copyHint": "如果邮件或短信应用把文字截断了，请用复制订单，再粘贴完整摘要。",
+    "confirm.message": "要发送的内容",
+    "confirm.back": "返回目录",
+    "footer.tag": "轮胎修补和车间用品",
+    "footer.delivery": "仅配送墨尔本都会区",
+    "link.privacy": "隐私政策",
+    "link.returns": "退货和退款",
+    "footer.note": "公开零售价，单位 AUD。最终总额和配送由 Johnny 确认。",
+    "bar.view": "查看订单",
+    "title.shop": "Johnny Yes 在线订购",
+    "title.privacy": "隐私政策 | Johnny Yes",
+    "title.returns": "退货和退款 | Johnny Yes",
+    "nav.backShop": "返回商店",
+    "policy.nav": "政策",
+    "cart.aria": "购物车，{n}",
+    "qty.for": "{name} 的数量",
+    "qty.dec": "减少数量",
+    "qty.inc": "增加数量",
+    "qty.label": "数量",
+    "card.add": "加入订单",
+    "card.added": "已加入",
+    "card.sku": "SKU",
+    "card.aud": "澳大利亚元",
+    "card.each": "每件",
+    "card.remove": "移除",
+    "option.same": "每个选项价格相同。",
+    "option.optional": "可选。两种填法价格相同。",
+    "checkout.empty": "你的订单是空的。",
+    "checkout.note": "墨尔本都会区配送。最终总额和配送由 Johnny 确认。付款在线下安排。",
+    "errors.intro": "请修正以下内容：",
+    "err.business": "请填写公司或店铺名称。",
+    "err.contact": "请填写联系人姓名。",
+    "err.phone": "请填写电话号码。",
+    "err.email": "请填写有效的电子邮箱。",
+    "err.address": "请填写墨尔本都会区的配送地址。",
+    "err.date": "请选择今天或以后的配送日期，或留空。",
+    "err.payment": "请选择付款方式。",
+    "err.empty": "你的订单是空的。",
+    "form.sending": "正在发送订单…",
+    "title.cart": "你的订单 | Johnny Yes",
+    "title.checkout": "结账 | Johnny Yes",
+    "title.confirm": "订单 {ref} | Johnny Yes",
+    "confirm.heading": "订单 {ref}",
+    "confirm.sending": "正在发送订单",
+    "confirm.sent": "订单已收到",
+    "confirm.failed": "订单未发送",
+    "confirm.status.sending": "正在把你的订单发给 Johnny…",
+    "confirm.status.sent": "你的订单已收到。Johnny 会确认最终总额和配送。本站没有扣款。如果你想再留一份，可以使用下面的邮件、短信和复制。",
+    "confirm.status.failed": "订单未能发送。你可能处于离线状态，或表单服务没有接受。请用下面的邮件、短信或复制把订单发给 Johnny。没有扣款。",
+    "confirm.status.prepared": "在你发送之前，这份订单只留在这台设备上。请用邮件、短信或复制发给 Johnny。没有扣款，本站也不接受银行卡付款。",
+    "confirm.copied": "订单已复制。",
+    "confirm.copyFail": "无法自动复制。请选中下面的内容再复制。",
+    "details.business": "公司",
+    "details.contact": "联系人",
+    "details.phone": "电话",
+    "details.email": "电子邮箱",
+    "details.delivery": "配送",
+    "details.metro": "墨尔本都会区",
+    "details.address": "地址",
+    "details.date": "希望的配送日期",
+    "details.payment": "付款",
+    "details.notes": "备注",
+    "details.none": "无",
+    "details.notSpecified": "未填写",
+    "details.items": "商品",
+    "details.subtotal": "小计",
+    "details.note": "公开零售价。最终总额和配送由 Johnny 确认。本站不接受银行卡付款。",
+    "order.title": "Johnny Yes 订单 {ref}",
+    "order.retail": "零售订单。付款在线下安排。本站不接受银行卡付款。",
+    "order.confirms": "最终总额和配送由 Johnny 确认。",
+    "order.business": "公司：",
+    "order.contact": "联系人：",
+    "order.phone": "电话：",
+    "order.email": "电子邮箱：",
+    "order.delivery": "配送：",
+    "order.address": "地址：",
+    "order.date": "希望的配送日期：",
+    "order.payment": "付款：",
+    "order.notes": "备注：",
+    "order.items": "商品",
+    "order.subtotal": "小计：",
+    "order.footer": "公开零售价。最终总额和配送由 Johnny 确认。",
+    "catalogue.error": "目录无法加载。请致电 Johnny {phone}，或发送邮件至 {email}。"
+  },
+  "categories": {
+    "consumables": {
+      "name": "轮胎修补耗材",
+      "summary": "完整的扎胎修补材料。包括蘑菇钉、橡胶修补条、补片和硫化胶浆，用于无内胎轮胎的持久气密密封。"
+    },
+    "tools": {
+      "name": "专业车间工具和套装",
+      "summary": "适合车间日常使用的耐用工具，包括硬质合金钻头、刮刀和 T 型手柄插入工具。"
+    },
+    "wheel": {
+      "name": "轮辋保护和装配",
+      "summary": "用轮辋保护套、装配润滑脂和粘贴式钢制平衡块保护合金轮辋并装配轮胎。"
+    },
+    "valve": {
+      "name": "气门工具和服务配件",
+      "summary": "气门芯工具、轮胎充气杆，以及包括无骨雨刮片在内的服务配件。"
+    }
+  },
+  "options": {
+    "labels": {
+      "Shape": "形状",
+      "Pack size": "包装规格",
+      "Size": "尺寸",
+      "Colour / code": "颜色 / 代码"
+    },
+    "placeholders": {
+      "Cutter shape, if you have a preference": "如有偏好，请填写钻头形状",
+      "Size option": "尺寸选项"
+    }
+  },
+  "products": {
+    "JY-M001": {
+      "name": "Quick Fix Q6 蘑菇钉",
+      "spec": "6 mm · 每盒 24 只"
+    },
+    "JY-T001": {
+      "name": "Quick Fix 轮胎修补钻头",
+      "spec": "硬质合金钻头 · 多种形状"
+    },
+    "JY-M002": {
+      "name": "Quick Fix 242 修补胶条",
+      "spec": "6 mm × 203 mm · 每盒 25 条"
+    },
+    "JY-M003": {
+      "name": "Quick Fix Q4.5 修补单元",
+      "spec": "4.5 mm 胶柄 · 40 mm 补片\n每盒 24 只"
+    },
+    "JY-T002": {
+      "name": "弯头轮胎润滑刷",
+      "spec": "32 cm · 含气门芯工具"
+    },
+    "JY-A001": {
+      "name": "轮辋保护套",
+      "spec": "22 cm · 10 / 30 / 50 只装"
+    },
+    "JY-A002": {
+      "name": "白色轮胎装配润滑脂",
+      "spec": "1 kg 桶"
+    },
+    "JY-A003": {
+      "name": "白色轮胎装配润滑脂",
+      "spec": "3 kg 桶"
+    },
+    "JY-M004": {
+      "name": "V350 粘贴式钢制平衡块",
+      "spec": "5 g 段 · 100 条 · 4 盒"
+    },
+    "JY-T003": {
+      "name": "加长气门芯扳手",
+      "spec": "约 125 mm · 可选尺寸"
+    },
+    "JY-T004": {
+      "name": "T 型手柄气门嘴工具",
+      "spec": "图示为蓝色 T 型手柄"
+    },
+    "JY-T005": {
+      "name": "轮胎充气杆",
+      "spec": "型号 0101 · 短款 · 约 5.5 cm"
+    },
+    "JY-T006": {
+      "name": "无内胎轮胎修补工具组",
+      "spec": "T 型手柄探针和插入工具"
+    },
+    "JY-T007": {
+      "name": "轮胎修补刮刀",
+      "spec": "PHG-010 黑色 · PHG-011 红色"
+    },
+    "JY-M005": {
+      "name": "Quick Fix 硫化胶浆",
+      "spec": "室温型 · 200 ml"
+    },
+    "JY-T008": {
+      "name": "木柄压实滚轮",
+      "spec": "用于把补片压在轮胎内衬上"
+    },
+    "JY-T009": {
+      "name": "平衡块锤钳",
+      "spec": "23 cm · 锤头 2.2 cm"
+    },
+    "JY-M006": {
+      "name": "无骨雨刮片",
+      "spec": "软质扁梁 · 按对销售"
+    },
+    "JY-M010": {
+      "name": "TECH 粘贴式钢制平衡块",
+      "spec": "5 g + 10 g 段 · 每盒 45 条",
+      "description": "TECH 粘贴式钢制平衡块，5 g 与 10 g 段混装。一盒 45 条。按盒销售。不是 JY-M004 V350 装（4 盒，每盒 100 条）。"
+    },
+    "JY-M007": {
+      "name": "TECH TR414 铜气门嘴",
+      "spec": "52 mm · 每袋 100 pcs · 含气门帽和气门芯 · TUV SÜD",
+      "description": "TECH TR414 铜质卡扣式无内胎气门嘴，52 mm，每袋 100 只，含气门帽和气门芯。TUV SÜD，以包装袋所标为准（Production monitored / Safety tested）。按每袋 100 只销售。"
+    },
+    "JY-M013": {
+      "name": "SIFUTE 静音海绵喷胶",
+      "spec": "600 ml 罐 · SP-471",
+      "description": "SIFUTE SP-471 喷胶，用于在轮胎内粘贴静音海绵。600 ml 气雾罐。按罐销售。"
+    },
+    "JY-M014": {
+      "name": "铜气门芯",
+      "spec": "每盒 400 pcs",
+      "description": "铜质轮胎气门芯，每盒 400 只。按盒销售。"
+    },
+    "JY-M015": {
+      "name": "TECH 704A Rub-O-Matic 橡胶清洁剂",
+      "spec": "312 g (11 oz) 气雾罐",
+      "description": "TECH 704A Rub-O-Matic 打磨前橡胶清洁剂。312 g (11 oz) 气雾罐。按罐销售。"
+    },
+    "JY-M016": {
+      "name": "TECH 115 AP4.5 方形通用补片",
+      "spec": "45 mm 方形 · 每桶 100 片",
+      "description": "TECH 115 AP4.5 方形通用修补片，45 mm，每桶 100 片。配合硫化胶浆使用。按桶销售。"
+    },
+    "JY-M017": {
+      "name": "TECH 116 AP6 方形通用补片",
+      "spec": "55 mm 方形 · 每桶 80 片",
+      "description": "TECH 116 AP6 方形通用修补片，55 mm，每桶 80 片。配合硫化胶浆使用。按桶销售。"
+    },
+    "JY-M008": {
+      "name": "TECH Quick Fix 应急修补套装",
+      "spec": "1 套",
+      "description": "TECH Quick Fix 应急修补套装，按一套销售。套装含两支 T 型手柄工具、一管硫化胶浆和四条蓝色修补胶条。"
+    },
+    "JY-T011": {
+      "name": "钢制气门嘴拉拔器",
+      "spec": "钢制主体 · 红色握把",
+      "description": "带红色握把的钢制气门嘴拉拔器，用于拉出橡胶卡扣式气门嘴。按件销售。"
+    },
+    "JY-M018": {
+      "name": "TECH TR413 铜气门嘴",
+      "spec": "45 mm · 每袋 100 pcs · 含气门帽和气门芯 · TUV SÜD",
+      "description": "TECH TR413 铜质卡扣式无内胎气门嘴，45 mm，每袋 100 只，含气门帽和气门芯。TUV SÜD，以包装袋所标为准（Production monitored / Safety tested）。按每袋 100 只销售。"
+    }
+  },
+  "pages": {
+    "privacy": [
+      {
+        "h1": "隐私政策"
+      },
+      {
+        "p": "**Johnny Yes**（[[https://johnnyyes.com.au|johnnyyes.com.au]]；[[https://shop.johnnyyes.com.au/|在线订购网站]]）。更新于 28 November 2026。"
+      },
+      {
+        "p": "本政策说明 Johnny Yes 如何处理个人信息。它以适合小型企业的方式对齐 *Privacy Act 1988*（Cth）中的 Australian Privacy Principles。Privacy Act 并不覆盖每一家小型企业，这取决于年营业额和某些例外。我们仍会谨慎处理你的信息，并遵循本政策。这不是法律意见。"
+      },
+      {
+        "h2": "我们是谁"
+      },
+      {
+        "p": "Johnny Yes 是墨尔本的企业，向零售和批发客户销售轮胎修补耗材、车间工具和轮辋保护产品。电子邮箱：info@johnnyyes.com.au。"
+      },
+      {
+        "h2": "我们收集什么"
+      },
+      {
+        "p": "当你在订购网站下单，或在 johnnyyes.com.au 申请批发报价时，我们收集你提供的姓名、企业名称、电话、电子邮箱、配送地址和郊区、备注以及业务资料。我们的托管方可能记录有限的技术数据（例如 IP 地址和访问过的页面）。我们不在网上收集银行卡资料。付款只在线下进行（银行转账、货到付款或凭发票付款）。"
+      },
+      {
+        "h2": "我们为什么收集"
+      },
+      {
+        "p": "我们用这些信息处理并完成订单和报价，在墨尔本都会区送货，就订单、报价、配送或退货与你联系，并履行法定记录义务。我们只收集这些用途合理需要的信息。"
+      },
+      {
+        "h2": "我们和谁共享"
+      },
+      {
+        "p": "我们不出售你的个人信息。我们可能与下列对象共享："
+      },
+      {
+        "ul": [
+          "FormSubmit，它把在线订单以邮件发到 info@johnnyyes.com.au",
+          "我们的邮件和托管服务商，包括 GitHub Pages（United States）和 VentraIP（Australia）",
+          "配送服务商，以便送达你的订单",
+          "顾问或政府机构，如果法律要求"
+        ]
+      },
+      {
+        "p": "个人信息可能向境外接收方披露，或由他们存储。在可行时，我们会说明 GitHub 位于 United States。我们没有独立核实 FormSubmit 的服务器所在地。"
+      },
+      {
+        "h2": "存储"
+      },
+      {
+        "p": "订单和报价通过电子邮件收到，并保存在我们的业务记录中。我们采取合理措施，防止误用、干扰、丢失，以及未经授权的访问、修改或披露。我们只在完成订单、处理询问和履行法律义务所需的时间内保留它们。"
+      },
+      {
+        "h2": "查阅和更正"
+      },
+      {
+        "p": "如需查阅或更正你的个人信息，请发送邮件至 info@johnnyyes.com.au。我们将在 5 个工作日内回复。"
+      },
+      {
+        "h2": "营销"
+      },
+      {
+        "p": "除非你同意，我们不会把你的信息用于营销。"
+      },
+      {
+        "h2": "投诉"
+      },
+      {
+        "p": "如果你认为我们不当处理了你的个人信息，请发送邮件至 info@johnnyyes.com.au，说明发生了什么以及你希望如何解决。我们将在 5 个工作日内回复。如果你不满意，可以向 Office of the Australian Information Commissioner（OAIC）投诉。OAIC 通常希望你先向我们投诉，并至少给我们 30 天时间回复。参见[[https://www.oaic.gov.au/privacy/privacy-complaints/complain-to-an-organisation-or-agency|向机构或机关投诉]]和[[https://www.oaic.gov.au/privacy/privacy-complaints|隐私投诉]]。"
+      },
+      {
+        "h2": "官方来源"
+      },
+      {
+        "p": "核对日期 28 November 2026：[[https://www.oaic.gov.au/privacy/australian-privacy-principles/read-the-australian-privacy-principles|Australian Privacy Principles]]；[[https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/guide-to-developing-an-app-privacy-policy|编写 APP 隐私政策的指南]]；[[https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business|小型企业与 Privacy Act]]。"
+      },
+      {
+        "p": "[[index.html|返回商店]]"
+      }
+    ],
+    "returns": [
+      {
+        "h1": "退货、退款和配送政策"
+      },
+      {
+        "p": "**Johnny Yes**（[[https://johnnyyes.com.au|johnnyyes.com.au]]；[[https://shop.johnnyyes.com.au/|在线订购网站]]）。更新于 28 November 2026。联系方式：info@johnnyyes.com.au。"
+      },
+      {
+        "p": "你在 Australian Consumer Law（ACL）下的权利，不能被本政策或我们所说所做的任何事排除。这不是法律意见。"
+      },
+      {
+        "h2": "消费者保障"
+      },
+      {
+        "p": "我们销售的货物自动享有 ACL 保障：可接受的质量、与描述相符，以及适合你告知我们或我们表述过的特定用途。如果保障没有达到，你有权获得补救。我们可能先检查产品，也不会用“不退款”的说法来拒绝 ACL 补救。"
+      },
+      {
+        "p": "如果故障是**重大**的（不安全、与描述差别很大、会让人不购买的问题，或不能按预期使用且不容易修好），你可以选择全额退款或同类型更换，不扣除使用费。如果是**轻微**故障，我们会在合理时间内免费修理，或提供更换或退款。如果我们不能或不愿这样做，你可以获得退款或更换，或在别处修理并收回合理费用。如果你改变主意、误用产品，或购买前已经被告知该问题，通常不能获得补救。"
+      },
+      {
+        "h2": "批发和商业采购"
+      },
+      {
+        "p": "批发采购也可能受 ACL 覆盖。用于商业用途的货物，如果价格含 GST 低于 $100,000，或属于通常供个人、家庭或家用购买的种类，一般会受到覆盖。如果货物是为了再供应、在生产或制造中使用或改造，或为了修理或处理其他货物而购买，保障一般不适用。"
+      },
+      {
+        "h2": "改变主意"
+      },
+      {
+        "p": "我们不提供因改变主意而产生的退款或换货。这不影响你对有缺陷、损坏或发错货物的权利。"
+      },
+      {
+        "h2": "退货、损坏货物和运费"
+      },
+      {
+        "p": "请尽快发送邮件至 info@johnnyyes.com.au，写明你的姓名、订单资料、问题，以及损坏或发错物品的照片。我们可能要求购买证明；ACL 退货不要求原包装。我们将在 5 个工作日内回复。"
+      },
+      {
+        "p": "容易邮寄的货物由你退回。如果货物大、重或难以退回，我们会在合理时间内上门收取或支付运费。如果我们确认存在问题，会报销你已经支付的合理退货运费（请保留收据）。如果没有问题，只有在收取前已经告知预计费用时，我们才可能收取合理的收取和检查费用。"
+      },
+      {
+        "h2": "退款"
+      },
+      {
+        "p": "退款会打到你指定的澳大利亚银行账户；如果你愿意，也可以按原来的付款形式退回（例如货到付款付的是现金，就退现金）。我们不在网上收取银行卡付款。"
+      },
+      {
+        "h2": "配送"
+      },
+      {
+        "p": "我们只配送，范围是墨尔本都会区，不提供自取。配送费用、时间和具体范围在我们确认订单时一并确认。如果问题无法解决，请联系你所在州或领地的消费者保护机构，或向 ACCC 报告。"
+      },
+      {
+        "h2": "官方来源"
+      },
+      {
+        "p": "核对日期 28 November 2026：[[https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel|修理、更换、退款、取消]]；[[https://www.accc.gov.au/business/selling-products-and-services/consumer-rights-and-guarantees|消费者权利和保障]]；[[https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/contacting-a-business-to-fix-a-problem|联系商家解决问题]]；[[https://www.accc.gov.au/business/dealing-with-other-businesses|企业何时享有消费者权利]]；[[https://www.accc.gov.au/business/small-business/small-business-toolkit/rights-and-responsibilities-of-your-small-business/small-business-rights-and-responsibilities|小型企业的权利和责任]]。"
+      },
+      {
+        "p": "[[index.html|返回商店]]"
+      }
+    ]
+  }
+}

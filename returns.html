@@ -3,33 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Returns &amp; Refunds | Johnny Yes</title>
+  <script>
+    (function () {
+      var ok = { en: 1, hi: 1, ar: 1, "zh-Hans": 1 };
+      var q = "";
+      try { q = new URLSearchParams(location.search).get("lang") || ""; } catch (e) {}
+      var saved = "";
+      try { saved = localStorage.getItem("johnnyyes-lang") || ""; } catch (e) {}
+      var lang = ok[q] ? q : (ok[saved] ? saved : "en");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
+  </script>
+  <title data-i18n="title.returns">Returns &amp; Refunds | Johnny Yes</title>
   <meta name="description" content="Returns, refunds and delivery for Johnny Yes orders in Melbourne metro.">
   <meta name="theme-color" content="#172554">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#policy">Skip to content</a>
+  <a class="skip" href="#policy" data-i18n="skip">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img class="logo" src="images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" width="640" height="479">
+        <img class="logo" src="images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" data-i18n-alt="logo.alt" width="640" height="479">
       </a>
-      <nav class="header-nav" aria-label="Policy">
-        <a href="index.html">Back to shop</a>
-        <a href="https://www.johnnyyes.com.au" target="_blank" rel="noopener noreferrer">Back to johnnyyes.com.au</a>
-        <a class="btn btn-primary phone" href="tel:0493931508"><span class="phone-label">Contact Johnny</span> 0493 931 508</a>
+      <nav class="header-nav" data-i18n-aria="policy.nav" aria-label="Policy">
+        <div class="lang-switch" data-i18n-aria="lang.label" aria-label="Language">
+          <a href="returns.html" hreflang="en" lang="en" data-set-lang="en">English</a>
+          <a href="returns.html?lang=hi" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
+          <a href="returns.html?lang=ar" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
+          <a href="returns.html?lang=zh-Hans" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-Hans">简体中文</a>
+        </div>
+        <a href="index.html" data-i18n="nav.backShop">Back to shop</a>
+        <a href="https://www.johnnyyes.com.au" target="_blank" rel="noopener noreferrer" data-i18n="nav.backSite">Back to johnnyyes.com.au</a>
+        <a class="btn btn-primary phone" href="tel:0493931508"><span class="phone-label" data-i18n="nav.contact">Contact Johnny</span> <bdi dir="ltr">0493 931 508</bdi></a>
       </nav>
     </div>
   </header>
   <main id="policy" class="policy">
     <div class="wrap">
-      <article class="policy-body">
+      <article class="policy-body" data-policy="returns">
         <h1>Returns, Refunds &amp; Delivery Policy</h1>
         <p><strong>Johnny Yes</strong> (<a href="https://johnnyyes.com.au" target="_blank" rel="noopener noreferrer">johnnyyes.com.au</a>; <a href="https://shop.johnnyyes.com.au/">online order site</a>). Updated 28 November 2026. Contact: info@johnnyyes.com.au.</p>
         <p>Your rights under the Australian Consumer Law (ACL) cannot be excluded by this policy or anything we say or do. This is not legal advice.</p>
@@ -62,10 +80,11 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-legal">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="returns.html">Returns &amp; Refunds</a>
-      <span>Melbourne metro delivery only</span>
+      <a href="privacy.html" data-i18n="link.privacy">Privacy Policy</a>
+      <a href="returns.html" data-i18n="link.returns">Returns &amp; Refunds</a>
+      <span data-i18n="footer.delivery">Melbourne metro delivery only</span>
     </div>
   </footer>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

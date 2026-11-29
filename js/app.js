@@ -100,16 +100,30 @@
     return value === "" ? "" : null;
   }
 
+  function resolveSku(sku) {
+    if (typeof sku !== "string") return null;
+    if (bySku.has(sku)) return sku;
+    const legacy = /^JY-([MTA])(\d{2})$/.exec(sku);
+    if (!legacy) return null;
+    const padded = "JY-" + legacy[1] + legacy[2].padStart(3, "0");
+    return bySku.has(padded) ? padded : null;
+  }
+
   function knownCart() {
-    const lines = [];
+    const merged = new Map();
     for (const item of readCart()) {
-      const product = bySku.get(item.sku);
+      const sku = resolveSku(item.sku);
+      const product = sku && bySku.get(sku);
       if (!product) continue;
       const option = validOption(product, item.option);
       if (option === null) continue;
-      lines.push({ sku: product.sku, option, qty: clamp(item.qty) });
+      const key = lineKey(product.sku, option);
+      const qty = clamp(item.qty);
+      const existing = merged.get(key);
+      if (existing) existing.qty = clamp(existing.qty + qty);
+      else merged.set(key, { sku: product.sku, option, qty });
     }
-    return lines;
+    return Array.from(merged.values());
   }
 
   function refresh() {
@@ -390,7 +404,7 @@
     const payments = ["Bank transfer", "Cash on delivery", "Pay on invoice"];
     const items = [];
     for (const raw of order.items) {
-      const product = raw && bySku.get(raw.sku);
+      const product = raw && bySku.get(resolveSku(raw.sku));
       if (!product) continue;
       const option = validOption(product, raw.option);
       if (option === null) continue;

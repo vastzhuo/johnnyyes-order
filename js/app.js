@@ -399,29 +399,29 @@
 
   function buildOrderText(order) {
     const lines = [
-      tf("order.title", { ref: order.reference }),
-      t("order.retail"),
-      t("order.confirms"),
+      `Johnny Yes order ${order.reference}`,
+      "Retail order. Payment is arranged offline. There is no card payment on this site.",
+      "Johnny confirms the final total and delivery.",
       "",
-      t("order.business") + " " + order.business,
-      t("order.contact") + " " + order.contact,
-      t("order.phone") + " " + order.phone,
-      t("order.email") + " " + order.email,
-      t("order.delivery") + " " + t("details.metro"),
-      t("order.address") + " " + order.address,
-      t("order.date") + " " + customerDate(order),
-      t("order.payment") + " " + paymentLabel(order.payment),
-      t("order.notes") + " " + (order.notes || t("details.none")),
+      `Business: ${order.business}`,
+      `Contact: ${order.contact}`,
+      `Phone: ${order.phone}`,
+      `Email: ${order.email}`,
+      "Delivery: Melbourne metro",
+      `Address: ${order.address}`,
+      `Preferred delivery date: ${order.deliveryDateLabel}`,
+      `Payment: ${order.payment}`,
+      `Notes: ${order.notes || "None"}`,
       "",
-      t("order.items")
+      "Items"
     ];
     for (const item of order.items) {
       const option = item.option ? ` (${item.option})` : "";
-      lines.push(`${item.number} ${item.sku} ${displayName(item)}${option} x${item.qty} @ ${money(item.unitPrice)} = ${money(item.lineTotal)}`);
+      lines.push(`${item.number} ${item.sku} ${item.name}${option} x${item.qty} @ ${money(item.unitPrice)} = ${money(item.lineTotal)}`);
     }
     lines.push("");
-    lines.push(t("order.subtotal") + " " + money(order.subtotal) + " AUD");
-    lines.push(t("order.footer"));
+    lines.push(`Subtotal: ${money(order.subtotal)} AUD`);
+    lines.push("Public retail prices. Johnny confirms the final total and delivery.");
     return lines.join("\n");
   }
 
@@ -563,6 +563,8 @@
     }
     const text = buildOrderText(order);
     $("order-text").textContent = text;
+    const englishNote = $("order-english-note");
+    if (englishNote) englishNote.hidden = !window.JYi18n || JYi18n.lang() === "en";
     $("send-email").href = buildMailto(order);
     $("send-sms").href = buildSms(order);
     renderOrderDetails(order);

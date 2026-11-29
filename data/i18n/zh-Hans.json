@@ -56,6 +56,7 @@
     "confirm.print": "打印",
     "confirm.copyHint": "如果邮件或短信应用把文字截断了，请用复制订单，再粘贴完整摘要。",
     "confirm.message": "要发送的内容",
+    "confirm.englishNote": "发给 Johnny 的这份文字是英文，方便他阅读订单。",
     "confirm.back": "返回目录",
     "footer.tag": "轮胎修补和车间用品",
     "footer.delivery": "仅配送墨尔本都会区",
@@ -248,7 +249,7 @@
     },
     "JY-M007": {
       "name": "TECH TR414 铜气门嘴",
-      "spec": "52 mm · 每袋 100 pcs · 含气门帽和气门芯 · TUV SÜD",
+      "spec": "52 mm · 每袋 100 只 · 含气门帽和气门芯 · TUV SÜD",
       "description": "TECH TR414 铜质卡扣式无内胎气门嘴，52 mm，每袋 100 只，含气门帽和气门芯。TUV SÜD，以包装袋所标为准（Production monitored / Safety tested）。按每袋 100 只销售。"
     },
     "JY-M013": {
@@ -258,7 +259,7 @@
     },
     "JY-M014": {
       "name": "铜气门芯",
-      "spec": "每盒 400 pcs",
+      "spec": "每盒 400 只",
       "description": "铜质轮胎气门芯，每盒 400 只。按盒销售。"
     },
     "JY-M015": {
@@ -288,7 +289,7 @@
     },
     "JY-M018": {
       "name": "TECH TR413 铜气门嘴",
-      "spec": "45 mm · 每袋 100 pcs · 含气门帽和气门芯 · TUV SÜD",
+      "spec": "45 mm · 每袋 100 只 · 含气门帽和气门芯 · TUV SÜD",
       "description": "TECH TR413 铜质卡扣式无内胎气门嘴，45 mm，每袋 100 只，含气门帽和气门芯。TUV SÜD，以包装袋所标为准（Production monitored / Safety tested）。按每袋 100 只销售。"
     }
   },

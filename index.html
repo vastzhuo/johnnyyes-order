@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Johnny Yes Online Order</title>
+  <script>
+    (function () {
+      var ok = { en: 1, hi: 1, ar: 1, "zh-Hans": 1 };
+      var q = "";
+      try { q = new URLSearchParams(location.search).get("lang") || ""; } catch (e) {}
+      var saved = "";
+      try { saved = localStorage.getItem("johnnyyes-lang") || ""; } catch (e) {}
+      var lang = ok[q] ? q : (ok[saved] ? saved : "en");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
+  </script>
+  <title data-i18n="title.shop">Johnny Yes Online Order</title>
   <meta name="description" content="Order tyre repair and workshop supplies from Johnny Yes. Delivered across Melbourne metro.">
   <meta property="og:title" content="Johnny Yes Online Order">
   <meta property="og:description" content="Order tyre repair and workshop supplies from Johnny Yes. Delivered across Melbourne metro.">
@@ -18,69 +30,75 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#shop">
-        <img class="logo" src="images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" width="640" height="479">
+        <img class="logo" src="images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" data-i18n-alt="logo.alt" width="640" height="479">
       </a>
-      <nav class="header-nav" aria-label="Shop">
-        <a href="#shop">Shop</a>
-        <a href="https://www.johnnyyes.com.au">Back to johnnyyes.com.au</a>
-        <a class="btn btn-primary phone" href="tel:0493931508"><span class="phone-label">Contact Johnny</span> 0493 931 508</a>
-        <a class="btn btn-navy cart-link" id="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+      <nav class="header-nav" data-i18n-aria="nav.aria" aria-label="Shop">
+        <div class="lang-switch" data-i18n-aria="lang.label" aria-label="Language">
+          <a href="index.html" hreflang="en" lang="en" data-set-lang="en">English</a>
+          <a href="index.html?lang=hi" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
+          <a href="index.html?lang=ar" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
+          <a href="index.html?lang=zh-Hans" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-Hans">简体中文</a>
+        </div>
+        <a href="#shop" data-i18n="nav.shop">Shop</a>
+        <a href="https://www.johnnyyes.com.au" data-i18n="nav.backSite">Back to johnnyyes.com.au</a>
+        <a class="btn btn-primary phone" href="tel:0493931508"><span class="phone-label" data-i18n="nav.contact">Contact Johnny</span> <bdi dir="ltr">0493 931 508</bdi></a>
+        <a class="btn btn-navy cart-link" id="cart-link" href="#cart"><span data-i18n="nav.cart">Cart</span> <span id="cart-count">0</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <noscript>
-      <p class="notice wrap">This ordering page needs JavaScript to build your order. Call Johnny on <a href="tel:0493931508">0493 931 508</a> or email <a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a>.</p>
+      <p class="notice wrap">This ordering page needs JavaScript to build your order. Call Johnny on <a href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a> or email <a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a>.</p>
     </noscript>
 
     <section id="shop">
       <div class="hero">
         <div class="wrap hero-inner">
-          <p class="kicker">Repair materials · Tools · Wheel service essentials</p>
-          <h1>Order tyre repair &amp; workshop supplies</h1>
-          <p>Public retail prices for Melbourne workshops and retailers. Delivery across Melbourne metro.</p>
+          <p class="kicker" data-i18n="kicker">Repair materials · Tools · Wheel service essentials</p>
+          <h1 data-i18n="hero.title">Order tyre repair &amp; workshop supplies</h1>
+          <p data-i18n="hero.lead">Public retail prices for Melbourne workshops and retailers. Delivery across Melbourne metro.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalogue">Browse products</a>
-            <a class="btn btn-ghost" href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J">Trade customer? Apply for a trade account</a>
+            <a class="btn btn-primary" href="#catalogue" data-i18n="hero.browse">Browse products</a>
+            <a class="btn btn-ghost" href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J" data-i18n="hero.trade">Trade customer? Apply for a trade account</a>
           </div>
         </div>
       </div>
       <div class="trade-banner">
         <div class="wrap">
-          <a href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J">Trade customer? Apply for a trade account</a>
-          <p>Retail prices are listed on this page. Wholesale pricing is available after Johnny reviews a trade account.</p>
+          <a href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J" data-i18n="hero.trade">Trade customer? Apply for a trade account</a>
+          <p data-i18n="trade.note">Retail prices are listed on this page. Wholesale pricing is available after Johnny reviews a trade account.</p>
         </div>
       </div>
       <div class="wrap shop-body">
-        <nav id="category-nav" class="chips" aria-label="Product categories"></nav>
+        <nav id="category-nav" class="chips" data-i18n-aria="chips.aria" aria-label="Product categories"></nav>
         <div id="catalogue">
-          <p class="fine">Loading the catalogue…</p>
+          <p class="fine" data-i18n="loading">Loading the catalogue…</p>
         </div>
       </div>
     </section>
 
     <section id="cart" hidden>
       <div class="wrap page">
-        <h1>Your order</h1>
+        <h1 data-i18n="cart.title">Your order</h1>
         <div id="cart-empty" class="panel">
-          <p>Your order is empty.</p>
-          <a class="btn btn-primary" href="#shop">Browse the catalogue</a>
+          <p data-i18n="cart.empty">Your order is empty.</p>
+          <a class="btn btn-primary" href="#shop" data-i18n="cart.browse">Browse the catalogue</a>
         </div>
         <div id="cart-filled" hidden>
           <div id="cart-lines"></div>
           <div class="panel totals">
-            <p class="subtotal-row">Subtotal <strong id="cart-subtotal">$0 AUD</strong></p>
-            <p class="fine">Public retail prices for Melbourne metro delivery. Johnny confirms the final total and delivery.</p>
-            <a class="btn btn-primary" href="#checkout">Continue to checkout</a>
+            <p class="subtotal-row"><span data-i18n="cart.subtotal">Subtotal</span> <strong id="cart-subtotal">$0 AUD</strong></p>
+            <p class="fine" data-i18n="cart.note">Public retail prices for Melbourne metro delivery. Johnny confirms the final total and delivery.</p>
+            <a class="btn btn-primary" href="#checkout" data-i18n="cart.checkout">Continue to checkout</a>
           </div>
         </div>
       </div>
@@ -88,61 +106,61 @@
 
     <section id="checkout" hidden>
       <div class="wrap page">
-        <h1>Checkout</h1>
-        <p class="lede">Melbourne metro delivery. Payment is arranged offline, and there is no card payment on this site.</p>
+        <h1 data-i18n="checkout.title">Checkout</h1>
+        <p class="lede" data-i18n="checkout.lede">Melbourne metro delivery. Payment is arranged offline, and there is no card payment on this site.</p>
         <div class="checkout-layout">
           <form id="checkout-form" novalidate>
             <div id="form-errors" class="form-errors" role="alert" hidden></div>
             <div class="notice">
-              <strong>Payment is arranged offline.</strong>
-              There is no card payment on this site. Johnny confirms the final total and delivery after you send the order.
+              <strong data-i18n="pay.offlineStrong">Payment is arranged offline.</strong>
+              <span data-i18n="pay.offlineRest">There is no card payment on this site. Johnny confirms the final total and delivery after you send the order.</span>
             </div>
 
             <div class="field">
-              <label for="business">Business / shop name <span class="req">Required</span></label>
+              <label for="business"><span data-i18n="form.business">Business / shop name</span> <span class="req" data-i18n="form.required">Required</span></label>
               <input id="business" name="business" autocomplete="organization" maxlength="120" required>
             </div>
             <div class="field">
-              <label for="contact">Contact name <span class="req">Required</span></label>
+              <label for="contact"><span data-i18n="form.contact">Contact name</span> <span class="req" data-i18n="form.required">Required</span></label>
               <input id="contact" name="contact" autocomplete="name" maxlength="120" required>
             </div>
             <div class="field">
-              <label for="phone">Phone <span class="req">Required</span></label>
+              <label for="phone"><span data-i18n="form.phone">Phone</span> <span class="req" data-i18n="form.required">Required</span></label>
               <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required>
             </div>
             <div class="field">
-              <label for="email">Email <span class="req">Required</span></label>
+              <label for="email"><span data-i18n="form.email">Email</span> <span class="req" data-i18n="form.required">Required</span></label>
               <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required>
             </div>
             <div class="field">
-              <label for="address">Delivery address (Melbourne metro) <span class="req">Required</span></label>
-              <textarea id="address" name="address" rows="3" maxlength="240" autocomplete="street-address" placeholder="Street, suburb, VIC postcode" required></textarea>
-              <p class="hint">Delivery is across Melbourne metro only.</p>
+              <label for="address"><span data-i18n="form.address">Delivery address (Melbourne metro)</span> <span class="req" data-i18n="form.required">Required</span></label>
+              <textarea id="address" name="address" rows="3" maxlength="240" autocomplete="street-address" placeholder="Street, suburb, VIC postcode" data-i18n-placeholder="form.addressPh" required></textarea>
+              <p class="hint" data-i18n="form.addressHint">Delivery is across Melbourne metro only.</p>
             </div>
             <div class="field">
-              <label for="delivery-date">Preferred delivery date <span class="optional">Optional</span></label>
+              <label for="delivery-date"><span data-i18n="form.date">Preferred delivery date</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
               <input id="delivery-date" name="deliveryDate" type="date">
             </div>
             <div class="field">
-              <label for="notes">Notes <span class="optional">Optional</span></label>
-              <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Gate codes, workshop hours, or anything Johnny should know"></textarea>
+              <label for="notes"><span data-i18n="form.notes">Notes</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
+              <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Gate codes, workshop hours, or anything Johnny should know" data-i18n-placeholder="form.notesPh"></textarea>
             </div>
             <fieldset class="field" id="payment-field">
-              <legend>Payment preference <span class="req">Required</span></legend>
-              <p class="hint">Johnny arranges payment with you. There is no card payment on this site.</p>
-              <label class="choice"><input type="radio" name="payment" value="Bank transfer" required> Bank transfer</label>
-              <label class="choice"><input type="radio" name="payment" value="Cash on delivery"> Cash on delivery</label>
-              <label class="choice"><input type="radio" name="payment" value="Pay on invoice"> Pay on invoice</label>
+              <legend><span data-i18n="pay.legend">Payment preference</span> <span class="req" data-i18n="form.required">Required</span></legend>
+              <p class="hint" data-i18n="pay.hint">Johnny arranges payment with you. There is no card payment on this site.</p>
+              <label class="choice"><input type="radio" name="payment" value="Bank transfer" required> <span data-i18n="pay.bank">Bank transfer</span></label>
+              <label class="choice"><input type="radio" name="payment" value="Cash on delivery"> <span data-i18n="pay.cod">Cash on delivery</span></label>
+              <label class="choice"><input type="radio" name="payment" value="Pay on invoice"> <span data-i18n="pay.invoice">Pay on invoice</span></label>
             </fieldset>
             <input class="honey" id="order-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-primary btn-block" id="place-order" type="submit">Place order</button>
-            <p class="hint">Press Place order to send this order to Johnny at info@johnnyyes.com.au. Nothing is charged on this site. Johnny confirms the final total and delivery.</p>
-            <p class="hint">By placing an order you agree to our <a href="returns.html">Returns &amp; Refunds</a> policy and <a href="privacy.html">Privacy Policy</a>.</p>
+            <button class="btn btn-primary btn-block" id="place-order" type="submit" data-i18n="form.place">Place order</button>
+            <p class="hint" data-i18n="form.placeHint">Press Place order to send this order to Johnny at info@johnnyyes.com.au. Nothing is charged on this site. Johnny confirms the final total and delivery.</p>
+            <p class="hint" data-i18n-rich="form.agree">By placing an order you agree to our <a href="returns.html">Returns &amp; Refunds</a> policy and <a href="privacy.html">Privacy Policy</a>.</p>
           </form>
           <aside class="panel summary-card">
-            <h2>Order summary</h2>
+            <h2 data-i18n="summary.title">Order summary</h2>
             <div id="checkout-summary"></div>
-            <p><a href="#cart">Edit order</a></p>
+            <p><a href="#cart" data-i18n="summary.edit">Edit order</a></p>
           </aside>
         </div>
       </div>
@@ -150,22 +168,23 @@
 
     <section id="confirm" hidden>
       <div class="wrap page">
-        <p class="print-only">Johnny Yes · Tyre repair &amp; workshop supplies · 0493 931 508 · info@johnnyyes.com.au · Melbourne metro delivery</p>
-        <p class="kicker" id="confirm-kicker">Order prepared</p>
+        <p class="print-only" data-i18n="print.banner">Johnny Yes · Tyre repair &amp; workshop supplies · 0493 931 508 · info@johnnyyes.com.au · Melbourne metro delivery</p>
+        <p class="kicker" id="confirm-kicker" data-i18n="confirm.prepared">Order prepared</p>
         <h1 id="order-reference">Order</h1>
         <p id="send-status" class="notice"></p>
         <div class="actions no-print">
-          <a id="send-email" class="btn btn-primary" href="mailto:info@johnnyyes.com.au">Email Johnny</a>
-          <a id="send-sms" class="btn btn-navy" href="sms:0493931508">Text Johnny</a>
-          <button id="copy-order" class="btn btn-ghost" type="button">Copy order</button>
-          <button id="print-order" class="btn btn-ghost" type="button">Print</button>
+          <a id="send-email" class="btn btn-primary" href="mailto:info@johnnyyes.com.au" data-i18n="confirm.email">Email Johnny</a>
+          <a id="send-sms" class="btn btn-navy" href="sms:0493931508" data-i18n="confirm.sms">Text Johnny</a>
+          <button id="copy-order" class="btn btn-ghost" type="button" data-i18n="confirm.copy">Copy order</button>
+          <button id="print-order" class="btn btn-ghost" type="button" data-i18n="confirm.print">Print</button>
         </div>
         <p id="copy-status" class="fine no-print" role="status"></p>
-        <p class="fine no-print">If the email or messages app cuts the text short, use Copy order and paste the full summary.</p>
+        <p class="fine no-print" data-i18n="confirm.copyHint">If the email or messages app cuts the text short, use Copy order and paste the full summary.</p>
         <div id="order-details" class="panel"></div>
-        <h2>Message to send</h2>
+        <h2 data-i18n="confirm.message">Message to send</h2>
         <pre id="order-text" class="order-text"></pre>
-        <p class="no-print"><a href="#shop">Back to the catalogue</a></p>
+        <p id="order-english-note" class="fine no-print" data-i18n="confirm.englishNote" hidden></p>
+        <p class="no-print"><a href="#shop" data-i18n="confirm.back">Back to the catalogue</a></p>
       </div>
     </section>
   </main>
@@ -175,30 +194,31 @@
       <div>
         <img class="footer-logo" src="images/logo.webp" alt="" width="640" height="479">
         <p class="footer-name">Johnny Yes</p>
-        <p>Tyre repair &amp; workshop supplies</p>
+        <p data-i18n="footer.tag">Tyre repair &amp; workshop supplies</p>
       </div>
       <div>
         <p><a href="https://www.johnnyyes.com.au">www.johnnyyes.com.au</a></p>
-        <p><a href="tel:0493931508">0493 931 508</a></p>
+        <p><a href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a></p>
         <p><a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a></p>
-        <p>Melbourne metro delivery only</p>
+        <p data-i18n="footer.delivery">Melbourne metro delivery only</p>
       </div>
       <div>
-        <p><a href="https://www.johnnyyes.com.au">Back to johnnyyes.com.au</a></p>
-        <p><a href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J">Trade customer? Apply for a trade account</a></p>
+        <p><a href="https://www.johnnyyes.com.au" data-i18n="nav.backSite">Back to johnnyyes.com.au</a></p>
+        <p><a href="https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J" data-i18n="hero.trade">Trade customer? Apply for a trade account</a></p>
       </div>
     </div>
     <p class="wrap footer-legal">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="returns.html">Returns &amp; Refunds</a>
-      <span>Melbourne metro delivery only</span>
+      <a href="privacy.html" data-i18n="link.privacy">Privacy Policy</a>
+      <a href="returns.html" data-i18n="link.returns">Returns &amp; Refunds</a>
+      <span data-i18n="footer.delivery">Melbourne metro delivery only</span>
     </p>
-    <p class="wrap footer-note">Public retail prices in AUD. Johnny confirms the final total and delivery.</p>
+    <p class="wrap footer-note" data-i18n="footer.note">Public retail prices in AUD. Johnny confirms the final total and delivery.</p>
   </footer>
 
-  <a id="cart-bar" class="cart-bar" href="#cart" hidden>View order · <span id="bar-total">$0 AUD</span></a>
+  <a id="cart-bar" class="cart-bar" href="#cart" hidden><span data-i18n="bar.view">View order</span> · <span id="bar-total">$0 AUD</span></a>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -22,14 +22,6 @@
     return keys[value] ? t(keys[value]) : value;
   }
 
-  function esc(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function money(amount) {
     const value = Number(amount);
     if (!Number.isFinite(value)) return "$0";
@@ -178,69 +170,167 @@
     if (scroll) window.scrollTo(0, 0);
   }
 
-  function renderOption(product) {
+  function renderOption(product, kept) {
     const option = product.option;
-    if (!option) return "";
+    if (!option) return null;
+    const label = document.createElement("label");
+    label.className = "option";
+    const labelText = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
+    label.append(labelText);
+    const hint = document.createElement("span");
+    hint.className = "hint";
     if (option.type === "select") {
-      const choices = (option.choices || [])
-        .map((choice) => `<option value="${esc(choice)}">${esc(choice)}</option>`)
-        .join("");
-      const label = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
-      return `<label class="option">${esc(label)}
-        <span class="hint">${esc(t("option.same"))}</span>
-        <select data-option>${choices}</select>
-      </label>`;
+      hint.textContent = t("option.same");
+      const select = document.createElement("select");
+      select.dataset.option = "";
+      for (const choice of option.choices || []) {
+        const item = document.createElement("option");
+        item.value = choice;
+        item.textContent = choice;
+        select.append(item);
+      }
+      if (kept && (option.choices || []).includes(kept.option)) select.value = kept.option;
+      label.append(hint, select);
+      return label;
     }
-    const label = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
-    const placeholder = window.JYi18n ? JYi18n.optionPlaceholder(option.placeholder || "") : (option.placeholder || "");
-    return `<label class="option">${esc(label)}
-      <span class="hint">${esc(t("option.optional"))}</span>
-      <input data-option type="text" maxlength="80" placeholder="${esc(placeholder)}">
-    </label>`;
+    hint.textContent = t("option.optional");
+    const input = document.createElement("input");
+    input.dataset.option = "";
+    input.type = "text";
+    input.maxLength = 80;
+    input.placeholder = window.JYi18n ? JYi18n.optionPlaceholder(option.placeholder || "") : (option.placeholder || "");
+    if (kept && kept.option) input.value = kept.option.slice(0, 80);
+    label.append(hint, input);
+    return label;
   }
 
-  function renderCard(product) {
+  function renderCard(product, kept) {
     const view = vp(product);
-    return `<article class="card" data-sku="${esc(product.sku)}">
-      <img src="${esc(product.image)}" alt="${esc(view.name)}" width="320" height="320">
-      <div class="card-body">
-        <div class="card-top">
-          <span class="badge">${esc(product.number)}</span>
-          <p class="price">${money(product.price)} <abbr title="${esc(t("card.aud"))}">AUD</abbr></p>
-        </div>
-        <h3>${esc(view.name)}</h3>
-        <p class="spec">${esc(view.spec).replace(/\n/g, "<br>")}</p>
-        ${view.description ? `<p class="description">${esc(view.description)}</p>` : ""}
-        <p class="sku">${esc(t("card.sku"))} · ${esc(product.sku)}</p>
-        ${renderOption(product)}
-        <div class="card-actions">
-          <div class="qty" role="group" aria-label="${esc(tf("qty.for", { name: view.name }))}">
-            <button type="button" data-action="dec" aria-label="${esc(t("qty.dec"))}">−</button>
-            <input data-qty type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(t("qty.label"))}">
-            <button type="button" data-action="inc" aria-label="${esc(t("qty.inc"))}">+</button>
-          </div>
-          <button type="button" class="btn btn-primary" data-action="add">${esc(t("card.add"))}</button>
-        </div>
-      </div>
-    </article>`;
+    const article = document.createElement("article");
+    article.className = "card";
+    article.dataset.sku = product.sku;
+
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = view.name;
+    img.width = 320;
+    img.height = 320;
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+    const top = document.createElement("div");
+    top.className = "card-top";
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = product.number;
+    const price = document.createElement("p");
+    price.className = "price";
+    price.append(money(product.price) + " ");
+    const abbr = document.createElement("abbr");
+    abbr.title = t("card.aud");
+    abbr.textContent = "AUD";
+    price.append(abbr);
+    top.append(badge, price);
+
+    const heading = document.createElement("h3");
+    heading.textContent = view.name;
+    const spec = document.createElement("p");
+    spec.className = "spec";
+    const specLines = String(view.spec || "").split("\n");
+    specLines.forEach((line, index) => {
+      if (index) spec.append(document.createElement("br"));
+      spec.append(line);
+    });
+    body.append(top, heading, spec);
+    if (view.description) {
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = view.description;
+      body.append(description);
+    }
+    const sku = document.createElement("p");
+    sku.className = "sku";
+    sku.textContent = t("card.sku") + " · " + product.sku;
+    body.append(sku);
+    const option = renderOption(product, kept);
+    if (option) body.append(option);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const qty = document.createElement("div");
+    qty.className = "qty";
+    qty.setAttribute("role", "group");
+    qty.setAttribute("aria-label", tf("qty.for", { name: view.name }));
+    const dec = document.createElement("button");
+    dec.type = "button";
+    dec.dataset.action = "dec";
+    dec.setAttribute("aria-label", t("qty.dec"));
+    dec.textContent = "−";
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "1";
+    input.max = "99";
+    input.value = kept ? String(clamp(kept.qty)) : "1";
+    input.inputMode = "numeric";
+    input.setAttribute("aria-label", t("qty.label"));
+    input.dataset.qty = "";
+    const inc = document.createElement("button");
+    inc.type = "button";
+    inc.dataset.action = "inc";
+    inc.setAttribute("aria-label", t("qty.inc"));
+    inc.textContent = "+";
+    qty.append(dec, input, inc);
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "btn btn-primary";
+    add.dataset.action = "add";
+    add.textContent = t("card.add");
+    actions.append(qty, add);
+    body.append(actions);
+    article.append(img, body);
+    return article;
   }
 
   function renderCatalogue() {
-    $("category-nav").innerHTML = categories
-      .map((category) => `<a class="chip" href="#cat-${esc(category.id)}">${esc(vc(category).name)}</a>`)
-      .join("");
-    $("catalogue").innerHTML = categories.map((category) => {
+    const kept = new Map();
+    document.querySelectorAll("#catalogue article.card").forEach((card) => {
+      const qty = card.querySelector("[data-qty]");
+      const option = card.querySelector("[data-option]");
+      kept.set(card.dataset.sku, {
+        qty: qty ? qty.value : "1",
+        option: option ? option.value : ""
+      });
+    });
+    const nav = $("category-nav");
+    const catalogue = $("catalogue");
+    nav.replaceChildren();
+    catalogue.replaceChildren();
+    for (const category of categories) {
       const shown = vc(category);
+      const chip = document.createElement("a");
+      chip.className = "chip";
+      chip.href = "#cat-" + category.id;
+      chip.textContent = shown.name;
+      nav.append(chip);
+
+      const section = document.createElement("section");
+      section.className = "category";
+      section.id = "cat-" + category.id;
+      const heading = document.createElement("h2");
+      heading.textContent = shown.name;
+      const summary = document.createElement("p");
+      summary.className = "category-summary";
+      summary.textContent = shown.summary;
+      const grid = document.createElement("div");
+      grid.className = "grid";
       const items = products
         .filter((product) => product.category === category.id)
         .slice()
         .sort((a, b) => a.number.localeCompare(b.number));
-      return `<section class="category" id="cat-${esc(category.id)}">
-        <h2>${esc(shown.name)}</h2>
-        <p class="category-summary">${esc(shown.summary)}</p>
-        <div class="grid">${items.map(renderCard).join("")}</div>
-      </section>`;
-    }).join("");
+      for (const product of items) grid.append(renderCard(product, kept.get(product.sku)));
+      section.append(heading, summary, grid);
+      catalogue.append(section);
+    }
   }
 
   function addLine(sku, option, qty) {
@@ -575,13 +665,21 @@
     const box = $("form-errors");
     const form = $("checkout-form");
     for (const el of form.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+    box.replaceChildren();
     if (!errors.length) {
       box.hidden = true;
-      box.innerHTML = "";
       return;
     }
     box.hidden = false;
-    box.innerHTML = `<p>${esc(t("errors.intro"))}</p><ul>${errors.map((error) => `<li>${esc(error[1])}</li>`).join("")}</ul>`;
+    const intro = document.createElement("p");
+    intro.textContent = t("errors.intro");
+    const list = document.createElement("ul");
+    for (const error of errors) {
+      const item = document.createElement("li");
+      item.textContent = error[1];
+      list.append(item);
+    }
+    box.append(intro, list);
     for (const [name] of errors) {
       if (name === "payment") {
         $("payment-field").setAttribute("aria-invalid", "true");
@@ -845,6 +943,13 @@
       JYi18n.onChange(() => {
         if (products.length) renderCatalogue();
         applyView(false);
+        const form = $("checkout-form");
+        const box = $("form-errors");
+        if (form && box && !box.hidden) {
+          const { errors } = validate(form);
+          if (!knownCart().length) errors.unshift(["", t("err.empty")]);
+          showErrors(errors);
+        }
       });
     }
     try {

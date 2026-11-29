@@ -338,24 +338,47 @@
     history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
-  async function loadDict(code) {
-    const response = await fetch("data/i18n/" + code + ".json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("status " + response.status);
-    return response.json();
+  let generation = 0;
+
+  function loadDict(code) {
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, 8000);
+    return fetch("data/i18n/" + code + ".json", { cache: "no-cache", signal: controller.signal })
+      .finally(function () { clearTimeout(timer); })
+      .then(function (response) {
+        if (!response.ok) throw new Error("status " + response.status);
+        return response.json();
+      });
+  }
+
+  function fallbackEnglish() {
+    lang = "en";
+    dict = null;
+    storageSet("en");
+    applyDocument();
+    updateUrl();
   }
 
   async function useLang(next, writeUrl) {
     if (LANGS.indexOf(next) === -1) return;
+    const token = ++generation;
     lang = next;
     storageSet(next);
     dict = null;
     if (next !== "en") {
-      try { dict = await loadDict(next); }
-      catch (error) {
-        lang = "en";
-        dict = null;
+      try {
+        const loaded = await loadDict(next);
+        if (token !== generation) return;
+        dict = loaded;
+      } catch (error) {
+        if (token !== generation) return;
+        fallbackEnglish();
+        applyDom();
+        listeners.forEach(function (fn) { fn(lang); });
+        return;
       }
     }
+    if (token !== generation) return;
     if (writeUrl) updateUrl();
     applyDocument();
     applyDom();
@@ -375,14 +398,18 @@
   applyDocument();
 
   const ready = (async function () {
+    const token = ++generation;
     if (lang !== "en") {
-      try { dict = await loadDict(lang); }
-      catch (error) {
-        lang = "en";
-        dict = null;
-        applyDocument();
+      try {
+        const loaded = await loadDict(lang);
+        if (token !== generation) return;
+        dict = loaded;
+      } catch (error) {
+        if (token !== generation) return;
+        fallbackEnglish();
       }
     }
+    if (token !== generation) return;
     applyDom();
   })();
 

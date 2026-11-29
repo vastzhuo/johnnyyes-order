@@ -203,6 +203,106 @@
       "price": 9,
       "category": "valve",
       "image": "images/products/18-wiper-blades.png"
+    },
+    {
+      "number": "19",
+      "name": "TECH Adhesive Steel Wheel Weights",
+      "spec": "5 g + 10 g segments · 45 strips per box",
+      "sku": "JY-M010",
+      "price": 30,
+      "category": "wheel",
+      "image": "images/products/19-tech-wheel-weights-5g-10g.png",
+      "description": "TECH adhesive steel wheel weights with mixed 5 g and 10 g segments. One box holds 45 strips. Sold per box. Not the JY-M004 V350 pack (4 boxes of 100 strips)."
+    },
+    {
+      "number": "20",
+      "name": "TECH TR414 Copper Valve Stems",
+      "spec": "52 mm · 100 pcs per bag · with caps and cores · TUV SÜD",
+      "sku": "JY-M007",
+      "price": 40,
+      "category": "valve",
+      "image": "images/products/20-tr414-valve-stems.png",
+      "description": "TECH TR414 copper snap-in tubeless valve stems, 52 mm, 100 per bag, with valve caps and valve cores. TUV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
+    },
+    {
+      "number": "21",
+      "name": "SIFUTE Silent Sponge Spray Adhesive",
+      "spec": "600 ml can · SP-471",
+      "sku": "JY-M013",
+      "price": 15,
+      "category": "consumables",
+      "image": "images/products/21-sifute-spray-adhesive.png",
+      "description": "SIFUTE SP-471 spray adhesive for bonding silent sponge inside the tyre. 600 ml aerosol. Sold per can."
+    },
+    {
+      "number": "22",
+      "name": "Copper Valve Cores",
+      "spec": "400 pcs per box",
+      "sku": "JY-M014",
+      "price": 25,
+      "category": "valve",
+      "image": "images/products/22-copper-valve-cores.png",
+      "description": "Copper tyre valve cores, 400 pieces per box. Sold per box."
+    },
+    {
+      "number": "23",
+      "name": "TECH 704A Rub-O-Matic Rubber Cleaner",
+      "spec": "312 g (11 oz) aerosol",
+      "sku": "JY-M015",
+      "price": 15,
+      "category": "consumables",
+      "image": "images/products/23-tech-704a-rub-o-matic.png",
+      "description": "TECH 704A Rub-O-Matic pre-buff rubber cleaner. 312 g (11 oz) aerosol. Sold per can."
+    },
+    {
+      "number": "24",
+      "name": "TECH 115 AP4.5 Square All Purpose Repairs",
+      "spec": "45 mm square · 100 per tub",
+      "sku": "JY-M016",
+      "price": 50,
+      "category": "consumables",
+      "image": "images/products/24-tech-115-ap45.png",
+      "description": "TECH 115 AP4.5 square all-purpose repair units, 45 mm, 100 per tub. Use with vulcanising fluid. Sold per tub."
+    },
+    {
+      "number": "25",
+      "name": "TECH 116 AP6 Square All Purpose Repairs",
+      "spec": "55 mm square · 80 per tub",
+      "sku": "JY-M017",
+      "price": 50,
+      "category": "consumables",
+      "image": "images/products/25-tech-116-ap6.png",
+      "description": "TECH 116 AP6 square all-purpose repair units, 55 mm, 80 per tub. Use with vulcanising fluid. Sold per tub."
+    },
+    {
+      "number": "26",
+      "name": "TECH Quick Fix Emergency Repair Kit",
+      "spec": "1 set",
+      "sku": "JY-M008",
+      "price": 20,
+      "category": "consumables",
+      "image": "images/products/26-quick-fix-emergency-repair-kit.png",
+      "description": "TECH Quick Fix emergency repair kit, sold as one set. The set includes two T-handle tools, one tube of vulcanising fluid, and four blue repair inserts."
+    },
+    {
+      "number": "27",
+      "name": "Steel Valve Stem Puller",
+      "spec": "Steel body · red grips",
+      "sku": "JY-T011",
+      "price": 15,
+      "category": "valve",
+      "image": "images/products/27-steel-valve-stem-puller.png",
+      "description": "Steel valve stem puller with red grips, for pulling rubber snap-in valve stems. Sold per tool."
+    },
+    {
+      "number": "28",
+      "name": "TECH TR413 Copper Valve Stems",
+      "spec": "45 mm · 100 pcs per bag · with caps and cores · TUV SÜD",
+      "sku": "JY-M018",
+      "price": 40,
+      "category": "valve",
+      "image": "images/products/28-tr413-valve-stems.png",
+      "description": "TECH TR413 copper snap-in tubeless valve stems, 45 mm, 100 per bag, with valve caps and valve cores. TUV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
     }
   ]
 }

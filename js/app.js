@@ -193,6 +193,7 @@
         </div>
         <h3>${esc(product.name)}</h3>
         <p class="spec">${esc(product.spec).replace(/\n/g, "<br>")}</p>
+        ${product.description ? `<p class="description">${esc(product.description)}</p>` : ""}
         <p class="sku">SKU · ${esc(product.sku)}</p>
         ${renderOption(product)}
         <div class="card-actions">

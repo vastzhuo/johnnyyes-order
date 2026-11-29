@@ -597,7 +597,7 @@
       notes: order.notes || "None",
       preferred_delivery_date: order.deliveryDateLabel,
       line_items: lineItemsText(order),
-      item_count: String(order.items.length),
+      item_count: String(order.items.reduce((sum, item) => sum + Number(item.qty), 0)),
       subtotal: money(order.subtotal) + " AUD"
     };
   }

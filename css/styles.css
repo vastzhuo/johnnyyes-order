@@ -43,7 +43,8 @@ h1, h2, h3 {
   color: var(--navy);
 }
 
-h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 0.4rem; }
+h1, h2.page-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 0.4rem; }
+.static-product img { width: min(320px, 100%); height: auto; object-fit: contain; display: block; }
 h2 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 h3 { font-size: 1.05rem; margin: 0.35rem 0; }
 

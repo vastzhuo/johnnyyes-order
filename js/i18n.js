@@ -29,7 +29,7 @@
     "err.empty": "Your order is empty.",
     "form.place": "Place order",
     "form.sending": "Sending order…",
-    "title.shop": "Johnny Yes Online Order",
+    "title.shop": "Tyre Repair Supplies Melbourne | Johnny Yes Online Order",
     "title.cart": "Your order | Johnny Yes",
     "title.checkout": "Checkout | Johnny Yes",
     "title.confirm": "Order {ref} | Johnny Yes",

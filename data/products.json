@@ -197,12 +197,13 @@
     },
     {
       "number": "18",
-      "name": "Frameless Wiper Blades",
-      "spec": "Soft flat-beam type · sold as pair",
+      "name": "High-Quality Frameless Wiper Blades",
+      "spec": "Soft flat-beam type · sold as pair · universal fit",
       "sku": "JY-M006",
       "price": 9,
       "category": "valve",
-      "image": "images/products/18-wiper-blades.png"
+      "image": "images/products/18-wiper-blades.png",
+      "description": "High-quality frameless wiper blades with a soft flat-beam design for a clean, quiet wipe. Universal fit for all vehicles on the market. Your one-stop wiper solution. Sold as a pair."
     },
     {
       "number": "19",

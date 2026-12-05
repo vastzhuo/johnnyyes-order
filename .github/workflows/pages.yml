@@ -24,6 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Product pages and sitemap.xml are generated from data/products.json.
       - name: Generate static catalogue
         run: python3 scripts/build_static_catalogue.py
 

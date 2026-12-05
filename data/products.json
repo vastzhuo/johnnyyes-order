@@ -294,6 +294,26 @@
       "category": "wheel",
       "image": "images/products/29-v350c-black-wheel-weights.png",
       "description": "Black powder-coated adhesive steel wheel weights. Each strip has twelve 5 g segments (60 g per strip). One box holds 50 strips (3 kg). Sold per box. Not the JY-M004 V350 pack (4 boxes of 100 strips)."
+    },
+    {
+      "number": "30",
+      "name": "Clip-On Tyre Changer Head Protector",
+      "spec": "Yellow plastic · clip-on fit · sold each",
+      "sku": "JY-A005",
+      "price": 5,
+      "category": "wheel",
+      "image": "images/products/30-clip-on-tyre-changer-head-protector.png",
+      "description": "Yellow plastic protector for a tyre changer's metal mount/demount head. It clips onto the head to help stop the metal from scratching the wheel rim during tyre fitting and removal. This clip-on type is not interchangeable with the through-pin type (JY-A006). Check the fitting on your machine before ordering. Sold each."
+    },
+    {
+      "number": "31",
+      "name": "Through-Pin Tyre Changer Head Protector",
+      "spec": "Yellow plastic · through-pin fit · sold each",
+      "sku": "JY-A006",
+      "price": 5,
+      "category": "wheel",
+      "image": "images/products/31-through-pin-tyre-changer-head-protector.png",
+      "description": "Yellow plastic protector for a tyre changer's metal mount/demount head. A pin or screw passes through the protector to hold it on the head, to help stop the metal from scratching the wheel rim during tyre fitting and removal. This through-pin type is not interchangeable with the clip-on type (JY-A005). Check the fitting on your machine before ordering. Sold each."
     }
   ]
 }

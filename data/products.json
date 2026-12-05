@@ -283,6 +283,16 @@
       "category": "valve",
       "image": "images/products/28-tr413-valve-stems.png",
       "description": "TECH TR413 copper snap-in tubeless valve stems, 45 mm, 100 per bag, with valve caps and valve cores. TUV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
+    },
+    {
+      "number": "29",
+      "name": "V350C Black Adhesive Steel Wheel Weights",
+      "spec": "5 g segments · 50 strips per box · black coated",
+      "sku": "JY-M019",
+      "price": 20,
+      "category": "wheel",
+      "image": "images/products/29-v350c-black-wheel-weights.png",
+      "description": "Black powder-coated adhesive steel wheel weights. Each strip has twelve 5 g segments (60 g per strip). One box holds 50 strips (3 kg). Sold per box. Not the JY-M004 V350 pack (4 boxes of 100 strips)."
     }
   ]
 }

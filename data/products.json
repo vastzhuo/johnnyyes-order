@@ -18,7 +18,12 @@
     {
       "id": "valve",
       "name": "Valve Tools & Service Accessories",
-      "summary": "Valve core tools, a tyre inflator, and service accessories including frameless wiper blades."
+      "summary": "Valve core tools, a tyre inflator, and valve service accessories."
+    },
+    {
+      "id": "wiper",
+      "name": "Wiper Blades & Glass Care",
+      "summary": "Wiper blades, refills, windscreen cleaner concentrate and glass polishing compound for clear, streak-free visibility."
     }
   ],
   "products": [
@@ -201,7 +206,7 @@
       "spec": "Soft flat-beam type · sold each · universal fit",
       "sku": "JY-M006",
       "price": 9,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/18-wiper-blades.png",
       "description": "High-quality frameless wiper blades with a soft flat-beam design for a clean, quiet wipe. Universal fit for all vehicles on the market. Your one-stop wiper solution. Sold each."
     },
@@ -321,7 +326,7 @@
       "spec": "Premium series · sold each",
       "sku": "JY-A007",
       "price": 12,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/ultra-premium-series-wiper-blade.png",
       "description": "Premium series wiper blade, designed for a clean, quiet and smooth wipe, with all-weather durability and a modern aerodynamic design. Suitable for a wide range of vehicles. Sold each."
     },
@@ -331,7 +336,7 @@
       "spec": "Entry series · sold each",
       "sku": "JY-A008",
       "price": 8,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/essential-entry-series-wiper-blade.png",
       "description": "Entry series wiper blade for everyday, reliable wiping. An affordable option, suitable for a wide range of vehicles. Sold each."
     },
@@ -341,7 +346,7 @@
       "spec": "Rear wiper blade · sold each",
       "sku": "JY-A009",
       "price": 6,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/rear-wiper-blade.png",
       "description": "Rear wiper blade for clear rear visibility, with reliable performance, wide vehicle fitment and straightforward installation. Suitable for a wide range of vehicles. Sold each."
     },
@@ -351,7 +356,7 @@
       "spec": "40 × 30 ml bottles per box · makes up to 3 litres per bottle",
       "sku": "JY-A010",
       "price": 60,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/premium-windscreen-cleaner-concentrate.png",
       "description": "Premium windscreen cleaner concentrate. A cleaning formula for dirt, bugs and grime, intended to leave a streak-free finish and suitable for all seasons. Each 30 ml bottle makes up to 3 litres. Sold per box of 40 bottles."
     },
@@ -361,7 +366,7 @@
       "spec": "20 per box",
       "sku": "JY-A011",
       "price": 50,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/wiper-refill.png",
       "description": "Wiper refill, a convenient refill option for a reliable, streak-free wipe. Suitable for a wide range of vehicles. Sold per box of 20."
     },
@@ -371,7 +376,7 @@
       "spec": "120 ml · sold per bottle",
       "sku": "JY-A012",
       "price": 18,
-      "category": "valve",
+      "category": "wiper",
       "image": "images/products/glass-polishing-compound.png",
       "description": "Glass polishing compound, intended to help remove bonded contaminants and restore glass clarity, with a smooth, streak-free finish. May help improve night and wet-weather visibility. Suitable for use on glass surfaces. 120 ml bottle. Sold per bottle."
     }

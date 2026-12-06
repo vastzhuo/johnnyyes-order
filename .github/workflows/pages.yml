@@ -39,9 +39,15 @@ jobs:
         with:
           path: .
 
-      # If GitHub Pages says "Deployment failed, try again later," push again.
-      # The upload can succeed and the publish step can still fail. Push again to retry it.
-      # Wait and push again if the publish step cannot see the uploaded artifact yet.
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before a second publish
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 25
+
+      - name: Deploy again
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

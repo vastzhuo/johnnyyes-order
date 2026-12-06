@@ -40,6 +40,7 @@ jobs:
           path: .
 
       # If GitHub Pages says "Deployment failed, try again later," push again.
+      # The upload can succeed and the publish step can still fail. Push again to retry it.
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

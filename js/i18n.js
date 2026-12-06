@@ -61,7 +61,6 @@
     "details.note": "Public retail prices. Johnny confirms the final total and delivery. There is no card payment on this site.",
     "pay.bank": "Bank transfer",
     "pay.cod": "Cash on delivery",
-    "pay.invoice": "Pay on invoice",
     "order.title": "Johnny Yes order {ref}",
     "order.retail": "Retail order. Payment is arranged offline. There is no card payment on this site.",
     "order.confirms": "Johnny confirms the final total and delivery.",

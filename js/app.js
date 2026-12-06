@@ -16,8 +16,7 @@
   function paymentLabel(value) {
     const keys = {
       "Bank transfer": "pay.bank",
-      "Cash on delivery": "pay.cod",
-      "Pay on invoice": "pay.invoice"
+      "Cash on delivery": "pay.cod"
     };
     return keys[value] ? t(keys[value]) : value;
   }
@@ -535,7 +534,7 @@
 
   function safeOrder(order) {
     if (!order || typeof order !== "object" || !Array.isArray(order.items)) return null;
-    const payments = ["Bank transfer", "Cash on delivery", "Pay on invoice"];
+    const payments = ["Bank transfer", "Cash on delivery"];
     const items = [];
     for (const raw of order.items) {
       const product = raw && bySku.get(resolveSku(raw.sku));

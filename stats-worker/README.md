@@ -1,6 +1,6 @@
 # Johnny Yes page stats
 
-Cookieless page-view counts for https://shop.johnnyyes.com.au. The worker and the shop change in this repo are not live until you deploy the worker and replace `STATS_ENDPOINT_PLACEHOLDER`.
+Cookieless page-view counts for https://shop.johnnyyes.com.au. The shop sends hits to https://johnnyyes-stats.empty-heart-fbc3.workers.dev.
 
 The shop sends `POST /hit`. The worker stores daily page views and a daily visitor hash. It does not store the IP address, the browser string, or the daily salt. A unique visitor is one IP address and browser for that Melbourne day. People who share both count once. The hash cannot be matched to another day.
 
@@ -60,19 +60,11 @@ Each Melbourne day the worker hashes `STATS_SALT` with that date and uses the re
 npx wrangler deploy
 ```
 
-Note the `https://` origin Wrangler prints, without a trailing slash. That origin is the shop placeholder.
+The shop script is already pointed at https://johnnyyes-stats.empty-heart-fbc3.workers.dev.
 
-## 7. Point the shop at the worker
+## 7. Where the shop sends hits
 
-Search the shop repo for `STATS_ENDPOINT_PLACEHOLDER` and replace that whole token with the worker origin, with no trailing slash. Search for `HIT_TOKEN_PLACEHOLDER` and replace that whole token with the same value you stored as `HIT_TOKEN`.
-
-Leave the checks in the script as they are. The script sends only when the endpoint starts with `https://` and the token no longer contains `PLACEHOLDER`. Replacing only those two tokens does that. Do not rewrite the checks.
-
-The pages that contain it are `index.html`, `returns.html`, every `products/*.html` page, and `stats-worker/shop-snippet.html`. `scripts/build_static_catalogue.py` copies the snippet into product pages, so update the snippet before the next catalogue build.
-
-`privacy.html` is unchanged and does not send counts.
-
-This pull request does not deploy the shop. Merging it later, after the placeholder is set, is what publishes the script.
+`stats-worker/shop-snippet.html` is copied into `index.html`, `returns.html`, and every `products/*.html` page by `scripts/build_static_catalogue.py`. `privacy.html` does not send counts. The script sends only when the endpoint starts with `https://`.
 
 ## Admin
 

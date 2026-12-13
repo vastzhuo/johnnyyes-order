@@ -273,15 +273,17 @@
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 <!-- page-stats:start -->
-<!-- page stats: replace STATS_ENDPOINT_PLACEHOLDER with the worker origin, no trailing slash -->
+<!-- page stats: replace STATS_ENDPOINT_PLACEHOLDER with the worker origin, no trailing slash, and HIT_TOKEN_PLACEHOLDER with the HIT_TOKEN secret -->
 <script>
 (function () {
   var ENDPOINT = "STATS_ENDPOINT_PLACEHOLDER";
+  var HIT_TOKEN = "HIT_TOKEN_PLACEHOLDER";
   var lastCategory = "";
   function send(path) {
     try {
-      if (!path || ENDPOINT.indexOf("STATS_ENDPOINT_PLACEHOLDER") !== -1) return;
-      var body = JSON.stringify({ path: path, ref: document.referrer || undefined });
+      if (!path || !/^https:\/\//.test(ENDPOINT)) return;
+      if (!HIT_TOKEN || HIT_TOKEN.indexOf("PLACEHOLDER") !== -1) return;
+      var body = JSON.stringify({ path: path, token: HIT_TOKEN, ref: document.referrer || undefined });
       var url = ENDPOINT.replace(/\/$/, "") + "/hit";
       var ok = false;
       try {

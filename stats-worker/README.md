@@ -2,7 +2,7 @@
 
 Cookieless page-view counts for https://shop.johnnyyes.com.au. The worker and the shop change in this repo are not live until you deploy the worker and replace `STATS_ENDPOINT_PLACEHOLDER`.
 
-The shop sends `POST /hit`. The worker stores daily totals only. It does not store the IP address, the browser string, or the daily salt.
+The shop sends `POST /hit`. The worker stores daily page views and a daily visitor hash. It does not store the IP address, the browser string, or the daily salt. A unique visitor is one IP address and browser for that Melbourne day. People who share both count once. The hash cannot be matched to another day.
 
 ## 1. Cloudflare account
 
@@ -38,6 +38,7 @@ Wrangler asks for each value. It does not store them in the repo.
 
 ```bash
 npx wrangler secret put STATS_SALT
+npx wrangler secret put HIT_TOKEN
 npx wrangler secret put ADMIN_PASSWORD
 ```
 
@@ -47,7 +48,9 @@ npx wrangler secret put ADMIN_PASSWORD
 openssl rand -base64 32
 ```
 
-Paste that value when Wrangler prompts for `STATS_SALT`. Choose a different long password for `ADMIN_PASSWORD`.
+Paste that value when Wrangler prompts for `STATS_SALT`. Generate a second value the same way and paste it for `HIT_TOKEN`. Choose a different long password for `ADMIN_PASSWORD`.
+
+`HIT_TOKEN` is also copied into the shop script. Anyone who can read the shop page can see it, so it stops blind posts rather than a person who copies the page. Each IP is also limited to 30 stored hits a minute and 400 a day.
 
 Each Melbourne day the worker hashes `STATS_SALT` with that date and uses the result only in memory. The salt is not written to D1. A visitor hash from one day cannot be matched to the next day.
 
@@ -61,7 +64,9 @@ Note the `https://` origin Wrangler prints, without a trailing slash. That origi
 
 ## 7. Point the shop at the worker
 
-Search the shop repo for `STATS_ENDPOINT_PLACEHOLDER` and replace it with that origin. The shop script does not send anything while the placeholder is still there.
+Search the shop repo for `STATS_ENDPOINT_PLACEHOLDER` and replace that whole token with the worker origin, with no trailing slash. Search for `HIT_TOKEN_PLACEHOLDER` and replace that whole token with the same value you stored as `HIT_TOKEN`.
+
+Leave the checks in the script as they are. The script sends only when the endpoint starts with `https://` and the token no longer contains `PLACEHOLDER`. Replacing only those two tokens does that. Do not rewrite the checks.
 
 The pages that contain it are `index.html`, `returns.html`, every `products/*.html` page, and `stats-worker/shop-snippet.html`. `scripts/build_static_catalogue.py` copies the snippet into product pages, so update the snippet before the next catalogue build.
 
@@ -79,7 +84,7 @@ The page shows the last 30 Melbourne days for the whole shop, and a per-page tab
 
 ## What a hit stores
 
-`POST /hit` accepts JSON `{ "path": "/product/JY-M006", "ref": "https://..." }` as `text/plain`, which is what `navigator.sendBeacon` sends. `ref` is accepted and not stored.
+`POST /hit` accepts JSON `{ "path": "/product/JY-M006", "token": "...", "ref": "https://..." }` as `text/plain`, which is what `navigator.sendBeacon` sends. `token` must match `HIT_TOKEN`. `ref` is accepted and not stored.
 
 A hit is stored only when all of these are true:
 

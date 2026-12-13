@@ -34,5 +34,80 @@
       <p><a href="../index.html">Back to the shop</a></p>
     </article>
   </main>
+<!-- page-stats:start -->
+<!-- page stats -->
+<script>
+(function () {
+  var ENDPOINT = "https://johnnyyes-stats.empty-heart-fbc3.workers.dev";
+  var HIT_TOKEN = "6866ef1366841cfc2bfc9cc4b4a4e392";
+  var lastCategory = "";
+  function send(path) {
+    try {
+      if (!path || !/^https:\/\//.test(ENDPOINT)) return;
+      if (!HIT_TOKEN || HIT_TOKEN.indexOf("PLACEHOLDER") !== -1) return;
+      var body = JSON.stringify({ path: path, token: HIT_TOKEN, ref: document.referrer || undefined });
+      var url = ENDPOINT.replace(/\/$/, "") + "/hit";
+      var ok = false;
+      try {
+        if (navigator.sendBeacon) ok = navigator.sendBeacon(url, body);
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok) {
+        fetch(url, {
+          method: "POST",
+          body: body,
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          keepalive: true,
+          mode: "cors"
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function pagePath() {
+    try {
+      var path = location.pathname || "/";
+      var product = path.match(/\/products\/([A-Za-z0-9-]+)\.html$/);
+      if (product) return "/product/" + product[1];
+      if (path === "/index.html") return "/";
+      return path;
+    } catch (e) {
+      return "/";
+    }
+  }
+  function categoryPath() {
+    try {
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (hash.indexOf("cat-") !== 0) return "";
+      var id = hash.slice(4);
+      if (!/^[a-z0-9-]+$/.test(id)) return "";
+      return "/category/" + id;
+    } catch (e) {
+      return "";
+    }
+  }
+  try {
+    send(pagePath());
+    var category = categoryPath();
+    if (category) {
+      lastCategory = category;
+      send(category);
+    }
+    window.addEventListener("hashchange", function () {
+      try {
+        var next = categoryPath();
+        if (!next) {
+          lastCategory = "";
+          return;
+        }
+        if (next === lastCategory) return;
+        lastCategory = next;
+        send(next);
+      } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- page-stats:end -->
 </body>
 </html>

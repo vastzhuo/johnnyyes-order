@@ -10,9 +10,21 @@ SITE = "https://shop.johnnyyes.com.au"
 PRODUCTS = ROOT / "data" / "products.json"
 PAGES = ROOT / "products"
 INDEX = ROOT / "index.html"
+RETURNS = ROOT / "returns.html"
 SITEMAP = ROOT / "sitemap.xml"
+SNIPPET = (ROOT / "stats-worker" / "shop-snippet.html").read_text().strip() + "\n"
 START = "<!-- static-catalogue:start -->"
 END = "<!-- static-catalogue:end -->"
+
+
+def with_snippet(page):
+    start = "<!-- page-stats:start -->"
+    end = "<!-- page-stats:end -->"
+    if start in page and end in page:
+        pre, rest = page.split(start, 1)
+        _, post = rest.split(end, 1)
+        return pre + SNIPPET.rstrip() + post
+    return page.replace("</body>", SNIPPET + "</body>", 1)
 
 
 def esc(value):
@@ -28,7 +40,7 @@ def money(price):
     return f"${shown} AUD"
 
 
-def product_page(product):
+def _product_page(product):
     name = product["name"]
     sku = product["sku"]
     spec = product["spec"]
@@ -78,6 +90,10 @@ def product_page(product):
 </body>
 </html>
 """
+
+
+def product_page(product):
+    return with_snippet(_product_page(product))
 
 
 def noscript_list(products):
@@ -133,8 +149,9 @@ def main():
     if start < 0 or end < 0 or end < start:
         raise SystemExit("static catalogue markers missing from index.html")
     end += len(END)
-    updated = index[:start] + noscript_list(products) + index[end:]
+    updated = with_snippet(index[:start] + noscript_list(products) + index[end:])
     INDEX.write_text(updated)
+    RETURNS.write_text(with_snippet(RETURNS.read_text()))
     SITEMAP.write_text(sitemap(products))
     print(f"wrote {len(products)} product pages")
 

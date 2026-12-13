@@ -1,0 +1,9 @@
+name = "johnnyyes-stats"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Replace D1_DATABASE_ID_PLACEHOLDER with the id printed by `wrangler d1 create`.
+[[d1_databases]]
+binding = "DB"
+database_name = "johnnyyes-stats"
+database_id = "D1_DATABASE_ID_PLACEHOLDER"

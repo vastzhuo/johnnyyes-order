@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addDays, decodeBasicPassword, isBot, isDay, melbourneDay, melbourneMinute, normalizePath, readLimited } from "./src/index.js";
+import { addDays, decodeBasicPassword, isBot, isDay, melbourneDay, melbourneMinute, normalizePath, rateCutoff, readLimited } from "./src/index.js";
 
 test("melbourne date rolls at Melbourne midnight", () => {
   assert.equal(melbourneDay(new Date("2026-12-13T12:30:00Z")), "2026-12-13");
@@ -9,6 +9,11 @@ test("melbourne date rolls at Melbourne midnight", () => {
 
 test("melbourne minute is a sortable bucket", () => {
   assert.match(melbourneMinute(new Date("2026-12-13T13:05:00Z")), /^2026-12-14T00:05$/);
+});
+
+test("rate-limit rows older than one day are the ones removed", () => {
+  assert.equal(rateCutoff("2026-12-14T00:05"), "2026-12-13T00:05");
+  assert.equal(rateCutoff("2026-01-01T09:30"), "2025-12-31T09:30");
 });
 
 test("addDays stays on the calendar", () => {

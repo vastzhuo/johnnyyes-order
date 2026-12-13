@@ -24,7 +24,7 @@ CREATE INDEX IF NOT EXISTS visitor_daily_path_day
   ON visitor_daily (path, day);
 
 -- Per-minute counters used only to refuse floods. Not part of the stats history.
--- Buckets from earlier Melbourne days are deleted.
+-- ip_hash is a salted hash, not an IP address. Rows older than one day are deleted.
 CREATE TABLE IF NOT EXISTS hit_rate (
   bucket TEXT NOT NULL,
   ip_hash TEXT NOT NULL,

@@ -37,6 +37,12 @@ export function melbourneMinute(now = new Date()) {
   return `${value("year")}-${value("month")}-${value("day")}T${value("hour")}:${value("minute")}`;
 }
 
+export function rateCutoff(minute) {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(minute);
+  if (!match) return "";
+  return `${addDays(match[1], -1)}T${match[2]}`;
+}
+
 export function addDays(day, delta) {
   const [year, month, date] = day.split("-").map(Number);
   const utc = new Date(Date.UTC(year, month - 1, date));
@@ -105,11 +111,6 @@ export function decodeBasicPassword(encoded) {
 async function sha256(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-async function visitorHash(salt, day, ip, userAgent) {
-  const dailySalt = await sha256(`${salt}|${day}`);
-  return sha256(`${dailySalt}|${day}|${ip}|${userAgent}`);
 }
 
 function corsHeaders(origin) {
@@ -332,15 +333,17 @@ async function handleHit(request, env) {
   if (!path) return noContent(headers);
   const day = melbourneDay();
   const minute = melbourneMinute();
-  const hash = await visitorHash(env.STATS_SALT, day, ip, userAgent);
-  const ipHash = await sha256(`${env.STATS_SALT}|${day}|rate|${ip}`);
+  const dailySalt = await sha256(`${env.STATS_SALT}|${day}`);
+  const hash = await sha256(`${dailySalt}|${day}|${ip}|${userAgent}`);
+  const ipHash = await sha256(`${dailySalt}|rate|${ip}`);
+  const cutoff = rateCutoff(minute);
+  await env.DB.prepare("DELETE FROM hit_rate WHERE bucket < ?").bind(cutoff).run();
   if (!(await allowHit(env.DB, day, minute, ipHash))) return text("Too many hits.\n", 429, headers);
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO hit_rate (bucket, ip_hash, n) VALUES (?, ?, 1)
        ON CONFLICT(bucket, ip_hash) DO UPDATE SET n = n + 1`
     ).bind(minute, ipHash),
-    env.DB.prepare("DELETE FROM hit_rate WHERE bucket < ?").bind(day),
     env.DB.prepare(
       `INSERT INTO page_daily (day, path, pv) VALUES (?, ?, 1)
        ON CONFLICT(day, path) DO UPDATE SET pv = pv + 1`

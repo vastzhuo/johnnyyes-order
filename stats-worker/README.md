@@ -50,7 +50,7 @@ openssl rand -base64 32
 
 Paste that value when Wrangler prompts for `STATS_SALT`. Generate a second value the same way and paste it for `HIT_TOKEN`. Choose a different long password for `ADMIN_PASSWORD`.
 
-`HIT_TOKEN` is also copied into the shop script. Anyone who can read the shop page can see it, so it stops blind posts rather than a person who copies the page. Each IP is also limited to 30 stored hits a minute and 400 a day.
+`HIT_TOKEN` is also copied into the shop script. Anyone who can read the shop page can see it, so it stops blind posts rather than a person who copies the page. Each address is also limited to 30 stored hits a minute and 400 a day. The limit is kept as a salted hash in D1, not as an IP address, and rows older than one day are deleted.
 
 Each Melbourne day the worker hashes `STATS_SALT` with that date and uses the result only in memory. The salt is not written to D1. A visitor hash from one day cannot be matched to the next day.
 

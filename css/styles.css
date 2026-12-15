@@ -28,6 +28,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
   background: var(--page);
   color: var(--ink);
   line-height: 1.5;
@@ -563,7 +564,34 @@ dd { margin: 0; }
   text-decoration: none;
 }
 
-body.has-cart-bar { padding-bottom: 68px; }
+body.has-cart-bar { padding-bottom: calc(148px + env(safe-area-inset-bottom)); }
+
+.wa-chat {
+  position: fixed;
+  z-index: 25;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+.wa-chat svg { width: 22px; height: 22px; flex: none; }
+
+body.has-cart-bar .wa-chat {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
 
 .print-only { display: none; }
 
@@ -629,7 +657,8 @@ html[dir="rtl"] input[type="number"] {
   body.is-confirm .site-header,
   body.is-confirm .site-footer,
   body.is-confirm .cart-bar,
-  body.is-confirm .trade-banner { display: none !important; }
+  body.is-confirm .trade-banner,
+  .wa-chat { display: none !important; }
   body.is-confirm .print-only { display: block; color: black; }
   body.is-confirm,
   body.is-confirm .panel,

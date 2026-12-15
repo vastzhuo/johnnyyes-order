@@ -342,7 +342,11 @@
   function loadDict(code) {
     const controller = new AbortController();
     const timer = setTimeout(function () { controller.abort(); }, 8000);
-    return fetch("data/i18n/" + code + ".json", { cache: "no-cache", signal: controller.signal })
+    const script = document.querySelector("script[src$='js/i18n.js']");
+    const url = script
+      ? new URL("../data/i18n/" + code + ".json", script.src).href
+      : "data/i18n/" + code + ".json";
+    return fetch(url, { cache: "no-cache", signal: controller.signal })
       .finally(function () { clearTimeout(timer); })
       .then(function (response) {
         if (!response.ok) throw new Error("status " + response.status);

@@ -12,7 +12,7 @@
   --page: #f8fafc;
   --danger: #b91c1c;
   --shadow: 0 10px 30px rgba(23, 37, 84, 0.08);
-  --header: 84px;
+  --header: 120px;
   --font: "Open Sans", "Segoe UI", sans-serif;
   --font-heading: Roboto, "Open Sans", sans-serif;
   --font-display: Kanit, Roboto, sans-serif;
@@ -587,7 +587,7 @@ body.has-cart-bar .wa-chat {
 }
 
 @media (max-width: 720px) {
-  :root { --header: 168px; }
+  :root { --header: 210px; }
   .header-inner {
     flex-direction: column;
     align-items: flex-start;

@@ -8,10 +8,74 @@
   let bySku = new Map();
 
   const $ = (id) => document.getElementById(id);
-  const t = (key) => (window.JYi18n ? JYi18n.t(key) : key);
-  const tf = (key, vars) => (window.JYi18n ? JYi18n.tf(key, vars) : key);
-  const vp = (product) => (window.JYi18n ? JYi18n.product(product) : product);
-  const vc = (category) => (window.JYi18n ? JYi18n.category(category) : category);
+  const COPY = {
+    "cart.aria": "Cart, {n}",
+    "qty.for": "Quantity for {name}",
+    "qty.dec": "Decrease quantity",
+    "qty.inc": "Increase quantity",
+    "qty.label": "Quantity",
+    "card.add": "Add to order",
+    "card.added": "Added",
+    "card.sku": "SKU",
+    "card.aud": "Australian dollars",
+    "card.each": "each",
+    "card.remove": "Remove",
+    "option.same": "Same price for each option.",
+    "option.optional": "Optional. Same price either way.",
+    "cart.subtotal": "Subtotal",
+    "checkout.empty": "Your order is empty.",
+    "checkout.note": "Melbourne metro delivery. Johnny confirms the final total and delivery. Payment is arranged offline.",
+    "errors.intro": "Please fix the following:",
+    "err.business": "Enter the business or shop name.",
+    "err.contact": "Enter a contact name.",
+    "err.phone": "Enter a phone number.",
+    "err.email": "Enter a valid email address.",
+    "err.address": "Enter the Melbourne metro delivery address.",
+    "err.date": "Choose today or a future delivery date, or leave it blank.",
+    "err.payment": "Choose how you would like to pay.",
+    "err.empty": "Your order is empty.",
+    "form.place": "Place order",
+    "form.sending": "Sending order…",
+    "title.shop": "Tyre Repair Supplies Melbourne | Johnny Yes Online Order",
+    "title.cart": "Your order | Johnny Yes",
+    "title.checkout": "Checkout | Johnny Yes",
+    "title.confirm": "Order {ref} | Johnny Yes",
+    "confirm.heading": "Order {ref}",
+    "confirm.prepared": "Order prepared",
+    "confirm.sending": "Sending order",
+    "confirm.sent": "Order received",
+    "confirm.failed": "Order not sent",
+    "confirm.status.sending": "Sending your order to Johnny…",
+    "confirm.status.sent": "Your order was received. Johnny will confirm the final total and delivery. Nothing has been charged on this site. Email, text, and copy below are there if you want another copy.",
+    "confirm.status.failed": "The order could not be sent. You may be offline, or the form service did not accept it. Use Email, Text, or Copy below to send this order to Johnny. Nothing has been charged.",
+    "confirm.status.prepared": "This order stays on this device until you send it. Email, text, or copy it to Johnny. Nothing has been charged, and there is no card payment on this site.",
+    "confirm.copied": "Order copied.",
+    "confirm.copyFail": "Could not copy automatically. Select the message below and copy it.",
+    "details.business": "Business",
+    "details.contact": "Contact",
+    "details.phone": "Phone",
+    "details.email": "Email",
+    "details.delivery": "Delivery",
+    "details.metro": "Melbourne metro",
+    "details.address": "Address",
+    "details.date": "Preferred delivery date",
+    "details.payment": "Payment",
+    "details.notes": "Notes",
+    "details.none": "None",
+    "details.notSpecified": "Not specified",
+    "details.items": "Items",
+    "details.subtotal": "Subtotal",
+    "details.note": "Public retail prices. Johnny confirms the final total and delivery. There is no card payment on this site.",
+    "pay.bank": "Bank transfer",
+    "pay.cod": "Cash on delivery",
+    "catalogue.error": "The catalogue could not be loaded. Call Johnny on {phone} or email {email}."
+  };
+  const t = (key) => (Object.prototype.hasOwnProperty.call(COPY, key) ? COPY[key] : key);
+  const tf = (key, vars) => t(key).replace(/\{(\w+)\}/g, function (_, name) {
+    return vars && vars[name] != null ? String(vars[name]) : "";
+  });
+  const vp = (product) => product;
+  const vc = (category) => category;
 
   function paymentLabel(value) {
     const keys = {
@@ -174,7 +238,7 @@
     if (!option) return null;
     const label = document.createElement("label");
     label.className = "option";
-    const labelText = window.JYi18n ? JYi18n.optionLabel(option.label) : option.label;
+    const labelText = option.label;
     label.append(labelText);
     const hint = document.createElement("span");
     hint.className = "hint";
@@ -197,7 +261,7 @@
     input.dataset.option = "";
     input.type = "text";
     input.maxLength = 80;
-    input.placeholder = window.JYi18n ? JYi18n.optionPlaceholder(option.placeholder || "") : (option.placeholder || "");
+    input.placeholder = option.placeholder || "";
     if (kept && kept.option) input.value = kept.option.slice(0, 80);
     label.append(hint, input);
     return label;
@@ -456,17 +520,6 @@
     summary.append(list, subtotal, note);
   }
 
-  function formatDateLocale(iso) {
-    const parts = iso.split("-").map(Number);
-    if (parts.length !== 3 || parts.some((part) => !part)) return iso;
-    const date = new Date(parts[0], parts[1] - 1, parts[2]);
-    const code = window.JYi18n ? JYi18n.lang() : "en";
-    const locale = { hi: "hi-IN", ar: "ar", "zh-Hans": "zh-CN" }[code] || "en-AU";
-    const options = { day: "numeric", month: "long", year: "numeric" };
-    if (locale === "ar") options.numberingSystem = "latn";
-    return date.toLocaleDateString(locale, options);
-  }
-
   function formatDate(iso) {
     const parts = iso.split("-").map(Number);
     if (parts.length !== 3 || parts.some((part) => !part)) return iso;
@@ -475,7 +528,6 @@
   }
 
   function customerDate(order) {
-    if (order.deliveryDate && window.JYi18n && JYi18n.lang() !== "en") return formatDateLocale(order.deliveryDate);
     if (order.deliveryDate) return formatDate(order.deliveryDate);
     if (order.deliveryDateLabel && order.deliveryDateLabel !== "Not specified") return order.deliveryDateLabel;
     return t("details.notSpecified");
@@ -652,8 +704,6 @@
     }
     const text = buildOrderText(order);
     $("order-text").textContent = text;
-    const englishNote = $("order-english-note");
-    if (englishNote) englishNote.hidden = !window.JYi18n || JYi18n.lang() === "en";
     $("send-email").href = buildMailto(order);
     $("send-sms").href = buildSms(order);
     renderOrderDetails(order);
@@ -937,20 +987,6 @@
     const pad = (n) => String(n).padStart(2, "0");
     date.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
     bind();
-    if (window.JYi18n) {
-      await JYi18n.ready;
-      JYi18n.onChange(() => {
-        if (products.length) renderCatalogue();
-        applyView(false);
-        const form = $("checkout-form");
-        const box = $("form-errors");
-        if (form && box && !box.hidden) {
-          const { errors } = validate(form);
-          if (!knownCart().length) errors.unshift(["", t("err.empty")]);
-          showErrors(errors);
-        }
-      });
-    }
     try {
       const response = await fetch("data/products.json");
       if (!response.ok) throw new Error("status " + response.status);

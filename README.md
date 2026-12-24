@@ -1,6 +1,6 @@
 # Johnny Yes online order
 
-Retail ordering page for [Johnny Yes](https://www.johnnyyes.com.au), a Melbourne tyre repair and workshop supplies business. Public prices come from the Johnny Yes product catalogue. Trade customers still apply on the main site for wholesale pricing after review.
+Retail ordering page for [Johnny Yes](https://www.johnnyyes.com.au), a Melbourne tyre repair and workshop supplies business. Public prices come from the Johnny Yes product catalogue.
 
 Live shop: https://shop.johnnyyes.com.au/
 

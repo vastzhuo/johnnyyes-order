@@ -9,6 +9,5 @@ window.JOHNNYYES = {
   email: "info@johnnyyes.com.au",
   smsNumber: "0493931508",
   phoneDisplay: "0493 931 508",
-  website: "https://www.johnnyyes.com.au",
-  tradeUrl: "https://www.johnnyyes.com.au/#kat-m7VqDfGZKVjmXo7J"
+  website: "https://www.johnnyyes.com.au"
 };

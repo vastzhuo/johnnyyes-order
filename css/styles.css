@@ -162,19 +162,6 @@ p { margin: 0.35rem 0; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-.hero .btn-ghost { background: transparent; color: white; border-color: white; }
-
-.trade-banner {
-  background: var(--blue-wash);
-  border-bottom: 1px solid var(--blue-soft);
-}
-
-.trade-banner .wrap { padding: 16px 0; }
-
-.trade-banner a { font-weight: 700; }
-
-.trade-banner p { color: var(--muted); }
-
 .shop-body { padding: 22px 0 48px; }
 
 .chips {
@@ -609,7 +596,6 @@ body.has-cart-bar .wa-chat {
   body.is-confirm .site-header,
   body.is-confirm .site-footer,
   body.is-confirm .cart-bar,
-  body.is-confirm .trade-banner,
   .wa-chat { display: none !important; }
   body.is-confirm .print-only { display: block; color: black; }
   body.is-confirm,

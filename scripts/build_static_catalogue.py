@@ -62,7 +62,7 @@ def _product_page(product):
   <meta name="description" content="{esc(meta)}">
   <meta name="theme-color" content="#172554">
   <link rel="icon" href="../images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../css/styles.css?v=20261222">
+  <link rel="stylesheet" href="../css/styles.css?v=20261224">
 </head>
 <body>
   <header class="site-header">

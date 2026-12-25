@@ -34,7 +34,8 @@
       "sku": "JY-M001",
       "price": 25,
       "category": "consumables",
-      "image": "images/products/01-mushroom-plugs.png"
+      "image": "images/products/01-mushroom-plugs.png",
+      "description": "Quick Fix Q6 mushroom plugs, 6 mm, 24 per box."
     },
     {
       "number": "02",
@@ -44,6 +45,7 @@
       "price": 20,
       "category": "tools",
       "image": "images/products/02-tyre-repair-cutters.png",
+      "description": "Quick Fix carbide tyre repair cutters, available in multiple shapes.",
       "option": {
         "type": "text",
         "label": "Shape",
@@ -57,7 +59,8 @@
       "sku": "JY-M002",
       "price": 20,
       "category": "consumables",
-      "image": "images/products/03-repair-inserts.png"
+      "image": "images/products/03-repair-inserts.png",
+      "description": "Quick Fix 242 repair inserts, 6 mm × 203 mm, 25 per box."
     },
     {
       "number": "04",
@@ -66,7 +69,8 @@
       "sku": "JY-M003",
       "price": 25,
       "category": "consumables",
-      "image": "images/products/04-repair-units.png"
+      "image": "images/products/04-repair-units.png",
+      "description": "Quick Fix Q4.5 repair units with a 4.5 mm stem and a 40 mm patch, 24 per box."
     },
     {
       "number": "05",
@@ -75,7 +79,8 @@
       "sku": "JY-T002",
       "price": 5,
       "category": "wheel",
-      "image": "images/products/05-lubricant-brush.png"
+      "image": "images/products/05-lubricant-brush.png",
+      "description": "Angled tyre lubricant brush, 32 cm, with a valve core tool included."
     },
     {
       "number": "06",
@@ -85,38 +90,46 @@
       "price": 5,
       "category": "wheel",
       "image": "images/products/06-rim-protector.png",
+      "description": "Wheel rim protector, 22 cm, available in packs of 10, 30 or 50.",
       "option": {
         "type": "select",
         "label": "Pack size",
-        "choices": ["Pack of 10", "Pack of 30", "Pack of 50"]
+        "choices": [
+          "Pack of 10",
+          "Pack of 30",
+          "Pack of 50"
+        ]
       }
     },
     {
       "number": "07",
-      "name": "White Tyre Mounting Grease",
+      "name": "White Tyre Mounting Grease – 1 kg",
       "spec": "1 kg tub",
       "sku": "JY-A002",
       "price": 10,
       "category": "wheel",
-      "image": "images/products/07-mounting-grease-1kg.png"
+      "image": "images/products/07-mounting-grease-1kg.png",
+      "description": "White tyre mounting grease in a 1 kg tub."
     },
     {
       "number": "08",
-      "name": "White Tyre Mounting Grease",
+      "name": "White Tyre Mounting Grease – 3 kg",
       "spec": "3 kg tub",
       "sku": "JY-A003",
       "price": 30,
       "category": "wheel",
-      "image": "images/products/08-mounting-grease-3kg.png"
+      "image": "images/products/08-mounting-grease-3kg.png",
+      "description": "White tyre mounting grease in a 3 kg tub."
     },
     {
       "number": "09",
       "name": "V350 Adhesive Steel Wheel Weights",
-      "spec": "5 g segments · 100 strips · 4 boxes",
+      "spec": "5 g segments · 100 strips per box · 4 boxes",
       "sku": "JY-M004",
       "price": 35,
       "category": "wheel",
-      "image": "images/products/09-wheel-weights.png"
+      "image": "images/products/09-wheel-weights.png",
+      "description": "V350 adhesive steel wheel weights with 5 g segments, 100 strips per box, supplied as 4 boxes."
     },
     {
       "number": "10",
@@ -126,29 +139,32 @@
       "price": 5,
       "category": "valve",
       "image": "images/products/10-valve-core-wrench.png",
+      "description": "Extended valve core wrench, approximately 125 mm, with size options.",
       "option": {
         "type": "text",
         "label": "Size",
-        "placeholder": "Size option"
+        "placeholder": "Enter the size you need"
       }
     },
     {
       "number": "11",
       "name": "T-Handle Tyre Valve Stem Tool",
-      "spec": "Blue T-handle style shown",
+      "spec": "T-handle tool for pulling snap-in valve stems into the rim",
       "sku": "JY-T004",
       "price": 5,
       "category": "valve",
-      "image": "images/products/11-valve-stem-tool.png"
+      "image": "images/products/11-valve-stem-tool.png",
+      "description": "T-handle tool for pulling snap-in valve stems into the rim."
     },
     {
       "number": "12",
-      "name": "Tyre Inflator Air Lever",
+      "name": "Tyre Inflator with Lever Valve",
       "spec": "Model 0101 · short type · approx. 5.5 cm",
       "sku": "JY-T005",
       "price": 25,
       "category": "valve",
-      "image": "images/products/12-inflator-lever.png"
+      "image": "images/products/12-inflator-lever.png",
+      "description": "Tyre inflator with lever valve, model 0101, short type, approximately 5.5 cm."
     },
     {
       "number": "13",
@@ -157,7 +173,8 @@
       "sku": "JY-T006",
       "price": 15,
       "category": "tools",
-      "image": "images/products/13-repair-tool-set.png"
+      "image": "images/products/13-repair-tool-set.png",
+      "description": "Tubeless tyre repair tool set with T-handle probe and insertion tools."
     },
     {
       "number": "14",
@@ -167,20 +184,25 @@
       "price": 5,
       "category": "tools",
       "image": "images/products/14-repair-scraper.png",
+      "description": "Tyre repair scraper, available as PHG-010 black or PHG-011 red.",
       "option": {
         "type": "select",
         "label": "Colour / code",
-        "choices": ["PHG-010 black", "PHG-011 red"]
+        "choices": [
+          "PHG-010 black",
+          "PHG-011 red"
+        ]
       }
     },
     {
       "number": "15",
       "name": "Quick Fix Vulcanising Fluid",
-      "spec": "Room-temperature type · 200 ml",
+      "spec": "Cold vulcanising fluid · 200 ml",
       "sku": "JY-M005",
       "price": 25,
       "category": "consumables",
-      "image": "images/products/15-vulcanising-fluid.png"
+      "image": "images/products/15-vulcanising-fluid.png",
+      "description": "Quick Fix cold vulcanising fluid, 200 ml."
     },
     {
       "number": "16",
@@ -189,7 +211,8 @@
       "sku": "JY-T008",
       "price": 5,
       "category": "tools",
-      "image": "images/products/16-stitching-roller.png"
+      "image": "images/products/16-stitching-roller.png",
+      "description": "Wooden handle stitching roller for pressing repair patches onto the tyre liner."
     },
     {
       "number": "17",
@@ -198,17 +221,18 @@
       "sku": "JY-T009",
       "price": 10,
       "category": "wheel",
-      "image": "images/products/17-hammer-pliers.png"
+      "image": "images/products/17-hammer-pliers.png",
+      "description": "Wheel weight hammer pliers, 23 cm, with a 2.2 cm hammer head."
     },
     {
       "number": "18",
-      "name": "High-Quality Frameless Wiper Blades",
+      "name": "Mr Wiper PRO Frameless Wiper Blade",
       "spec": "Soft flat-beam type · sold each · universal fit",
       "sku": "JY-M006",
       "price": 9,
       "category": "wiper",
       "image": "images/products/18-wiper-blades.png",
-      "description": "High-quality frameless wiper blades with a soft flat-beam design for a clean, quiet wipe. Universal fit for all vehicles on the market. Your one-stop wiper solution. Sold each."
+      "description": "Mr Wiper PRO frameless wiper blade with a soft flat-beam design for a clean, quiet wipe. Universal fit for most vehicles. Check your wiper arm fitting before ordering. Sold each."
     },
     {
       "number": "19",
@@ -222,27 +246,27 @@
     },
     {
       "number": "20",
-      "name": "TECH TR414 Copper Valve Stems",
-      "spec": "52 mm · 100 pcs per bag · with caps and cores · TUV SÜD",
+      "name": "TECH TR414 Rubber Snap-in Valve Stems",
+      "spec": "52 mm · 100 pieces per bag · with caps and cores · TÜV SÜD",
       "sku": "JY-M007",
       "price": 40,
       "category": "valve",
       "image": "images/products/20-tr414-valve-stems.png",
-      "description": "TECH TR414 copper snap-in tubeless valve stems, 52 mm, 100 per bag, with valve caps and valve cores. TUV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
+      "description": "TECH TR414 rubber snap-in tubeless valve stems with brass insert, 52 mm, 100 per bag, with valve caps and valve cores. TÜV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
     },
     {
       "number": "22",
-      "name": "Copper Valve Cores",
-      "spec": "400 pcs per box",
+      "name": "Brass Valve Cores",
+      "spec": "400 pieces per box",
       "sku": "JY-M014",
       "price": 25,
       "category": "valve",
       "image": "images/products/22-copper-valve-cores.png",
-      "description": "Copper tyre valve cores, 400 pieces per box. Sold per box."
+      "description": "Brass tyre valve cores, 400 pieces per box. Sold per box."
     },
     {
       "number": "24",
-      "name": "TECH 115 AP4.5 Square All Purpose Repairs",
+      "name": "TECH 115 AP4.5 Square All-Purpose Repair Patches",
       "spec": "45 mm square · 100 per tub",
       "sku": "JY-M016",
       "price": 50,
@@ -252,7 +276,7 @@
     },
     {
       "number": "25",
-      "name": "TECH 116 AP6 Square All Purpose Repairs",
+      "name": "TECH 116 AP6 Square All-Purpose Repair Patches",
       "spec": "55 mm square · 80 per tub",
       "sku": "JY-M017",
       "price": 50,
@@ -282,13 +306,13 @@
     },
     {
       "number": "28",
-      "name": "TECH TR413 Copper Valve Stems",
-      "spec": "45 mm · 100 pcs per bag · with caps and cores · TUV SÜD",
+      "name": "TECH TR413 Rubber Snap-in Valve Stems",
+      "spec": "45 mm · 100 pieces per bag · with caps and cores · TÜV SÜD",
       "sku": "JY-M018",
       "price": 40,
       "category": "valve",
       "image": "images/products/28-tr413-valve-stems.png",
-      "description": "TECH TR413 copper snap-in tubeless valve stems, 45 mm, 100 per bag, with valve caps and valve cores. TUV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
+      "description": "TECH TR413 rubber snap-in tubeless valve stems with brass insert, 45 mm, 100 per bag, with valve caps and valve cores. TÜV SÜD, as marked on the bag (Production monitored / Safety tested). Sold per bag of 100."
     },
     {
       "number": "29",
@@ -328,7 +352,7 @@
       "price": 12,
       "category": "wiper",
       "image": "images/products/ultra-premium-series-wiper-blade.png",
-      "description": "Premium series wiper blade, designed for a clean, quiet and smooth wipe, with all-weather durability and a modern aerodynamic design. Suitable for a wide range of vehicles. Sold each."
+      "description": "Premium series wiper blade, designed for a clean, quiet and smooth wipe, with all-weather durability and a modern aerodynamic design. Suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
       "number": "33",
@@ -338,7 +362,7 @@
       "price": 8,
       "category": "wiper",
       "image": "images/products/essential-entry-series-wiper-blade.png",
-      "description": "Entry series wiper blade for everyday, reliable wiping. An affordable option, suitable for a wide range of vehicles. Sold each."
+      "description": "Entry series wiper blade for everyday, reliable wiping. An affordable option, suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
       "number": "34",
@@ -348,7 +372,7 @@
       "price": 6,
       "category": "wiper",
       "image": "images/products/rear-wiper-blade.png",
-      "description": "Rear wiper blade for clear rear visibility, with reliable performance, wide vehicle fitment and straightforward installation. Suitable for a wide range of vehicles. Sold each."
+      "description": "Rear wiper blade for clear rear visibility, with reliable performance, wide vehicle fitment and straightforward installation. Suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
       "number": "35",

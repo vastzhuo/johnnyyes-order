@@ -21,7 +21,7 @@
     "card.each": "each",
     "card.remove": "Remove",
     "option.same": "Same price for each option.",
-    "option.optional": "Optional. Same price either way.",
+    "option.optional": "Optional.",
     "cart.subtotal": "Subtotal",
     "checkout.empty": "Your order is empty.",
     "checkout.note": "Melbourne metro delivery. Johnny confirms the final total and delivery. Payment is arranged offline.",

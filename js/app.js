@@ -2,10 +2,14 @@
   const CART_KEY = "johnnyyes-cart-v1";
   const ORDER_KEY = "johnnyyes-order-last";
   const cfg = window.JOHNNYYES || {};
+  const PAGE = document.body && document.body.dataset.page ? document.body.dataset.page : "shop";
+  const ROOT = PAGE === "product" ? ".." : ".";
 
   let products = [];
   let categories = [];
   let bySku = new Map();
+  let activeCategory = "all";
+  let searchQuery = "";
 
   const $ = (id) => document.getElementById(id);
   const COPY = {
@@ -14,7 +18,7 @@
     "qty.dec": "Decrease quantity",
     "qty.inc": "Increase quantity",
     "qty.label": "Quantity",
-    "card.add": "Add to order",
+    "card.add": "Add to Cart",
     "card.added": "Added",
     "card.sku": "SKU",
     "card.aud": "Australian dollars",
@@ -197,18 +201,19 @@
   function refresh() {
     const cart = knownCart();
     const count = cartCount(cart);
-    const view = currentView();
-    $("cart-count").textContent = String(count);
-    $("cart-link").setAttribute("aria-label", tf("cart.aria", { n: count }));
-    const showBar = count > 0 && view === "shop";
-    $("cart-bar").hidden = !showBar;
+    const view = PAGE === "shop" ? currentView() : "shop";
+    if ($("cart-count")) $("cart-count").textContent = String(count);
+    if ($("cart-link")) $("cart-link").setAttribute("aria-label", tf("cart.aria", { n: count }));
+    const showBar = Boolean($("cart-bar")) && count > 0 && view === "shop";
+    if ($("cart-bar")) $("cart-bar").hidden = !showBar;
     document.body.classList.toggle("has-cart-bar", showBar);
-    if (showBar) $("bar-total").textContent = money(cartSubtotal(cart)) + " AUD";
-    if (view === "cart") renderCart(cart);
-    if (view === "checkout") renderCheckoutSummary(cart);
+    if (showBar && $("bar-total")) $("bar-total").textContent = money(cartSubtotal(cart)) + " AUD";
+    if (PAGE === "shop" && view === "cart") renderCart(cart);
+    if (PAGE === "shop" && view === "checkout") renderCheckoutSummary(cart);
   }
 
   function applyView(scroll) {
+    if (PAGE !== "shop" || !$("shop")) return;
     let name = currentView();
     if (name === "checkout" && knownCart().length === 0) {
       name = "cart";
@@ -219,7 +224,7 @@
       history.replaceState(null, "", "#shop");
     }
     for (const view of ["shop", "cart", "checkout", "confirm"]) {
-      $(view).hidden = view !== name;
+      if ($(view)) $(view).hidden = view !== name;
     }
     document.body.classList.toggle("is-confirm", name === "confirm");
     const titles = {
@@ -267,17 +272,34 @@
     return label;
   }
 
+  function productHref(product) {
+    return ROOT + "/products/" + product.sku + ".html";
+  }
+
+  function imageSrc(product) {
+    if (PAGE === "product") return "../" + product.image;
+    return product.image;
+  }
+
   function renderCard(product, kept) {
     const view = vp(product);
     const article = document.createElement("article");
     article.className = "card";
     article.dataset.sku = product.sku;
+    article.dataset.category = product.category;
+    article.dataset.search = [product.sku, product.number, view.name, view.spec, view.description, product.category]
+      .join(" ")
+      .toLowerCase();
 
+    const media = document.createElement("a");
+    media.className = "card-media";
+    media.href = productHref(product);
     const img = document.createElement("img");
     img.src = product.image;
     img.alt = view.name;
     img.width = 320;
     img.height = 320;
+    media.append(img);
 
     const body = document.createElement("div");
     body.className = "card-body";
@@ -285,7 +307,7 @@
     top.className = "card-top";
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = product.number;
+    badge.textContent = product.sku;
     const price = document.createElement("p");
     price.className = "price";
     price.append(money(product.price) + " ");
@@ -296,7 +318,10 @@
     top.append(badge, price);
 
     const heading = document.createElement("h3");
-    heading.textContent = view.name;
+    const titleLink = document.createElement("a");
+    titleLink.href = productHref(product);
+    titleLink.textContent = view.name;
+    heading.append(titleLink);
     const spec = document.createElement("p");
     spec.className = "spec";
     const specLines = String(view.spec || "").split("\n");
@@ -305,12 +330,6 @@
       spec.append(line);
     });
     body.append(top, heading, spec);
-    if (view.description) {
-      const description = document.createElement("p");
-      description.className = "description";
-      description.textContent = view.description;
-      body.append(description);
-    }
     const sku = document.createElement("p");
     sku.className = "sku";
     sku.textContent = t("card.sku") + " · " + product.sku;
@@ -349,9 +368,72 @@
     add.dataset.action = "add";
     add.textContent = t("card.add");
     actions.append(qty, add);
-    body.append(actions);
-    article.append(img, body);
+    const links = document.createElement("p");
+    links.className = "card-links";
+    const details = document.createElement("a");
+    details.href = productHref(product);
+    details.textContent = "View product details";
+    links.append(details);
+    body.append(actions, links);
+    article.append(media, body);
     return article;
+  }
+
+  function matchesSearch(product) {
+    if (!searchQuery) return true;
+    const hay = [product.sku, product.number, product.name, product.spec, product.description, product.category]
+      .join(" ")
+      .toLowerCase();
+    return searchQuery.split(/\s+/).every((part) => hay.indexOf(part) !== -1);
+  }
+
+  function setActiveChip() {
+    const nav = $("category-nav");
+    if (!nav) return;
+    nav.querySelectorAll("[data-category]").forEach((chip) => {
+      chip.classList.toggle("is-active", chip.dataset.category === activeCategory);
+    });
+  }
+
+  function applyFilters() {
+    const catalogue = $("catalogue");
+    if (!catalogue) return;
+    let shown = 0;
+    catalogue.querySelectorAll("article.card").forEach((card) => {
+      const product = bySku.get(card.dataset.sku);
+      const categoryOk = activeCategory === "all" || card.dataset.category === activeCategory;
+      const searchOk = product ? matchesSearch(product) : true;
+      const visible = categoryOk && searchOk;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    const count = $("results-count");
+    if (count) {
+      const category = categories.find((item) => item.id === activeCategory);
+      const label = activeCategory === "all" ? "All products" : (category ? category.name : "Products");
+      count.textContent = shown + (shown === 1 ? " product" : " products") + " · " + label;
+    }
+    let empty = catalogue.querySelector(".empty-filter");
+    if (!shown) {
+      if (!empty) {
+        empty = document.createElement("p");
+        empty.className = "empty-filter";
+        empty.textContent = "No products match that search or category.";
+        catalogue.append(empty);
+      }
+    } else if (empty) {
+      empty.remove();
+    }
+    setActiveChip();
+  }
+
+  function categoryFromHash() {
+    const hash = location.hash.replace(/^#/, "");
+    if (hash.indexOf("cat-") === 0) {
+      const id = hash.slice(4);
+      if (categories.some((category) => category.id === id)) return id;
+    }
+    return "all";
   }
 
   function renderCatalogue() {
@@ -366,34 +448,43 @@
     });
     const nav = $("category-nav");
     const catalogue = $("catalogue");
+    if (!nav || !catalogue) return;
     nav.replaceChildren();
     catalogue.replaceChildren();
+
+    const all = document.createElement("a");
+    all.className = "chip";
+    all.href = "#catalogue";
+    all.dataset.category = "all";
+    all.textContent = "All Products";
+    nav.append(all);
+
     for (const category of categories) {
       const shown = vc(category);
       const chip = document.createElement("a");
       chip.className = "chip";
       chip.href = "#cat-" + category.id;
+      chip.dataset.category = category.id;
       chip.textContent = shown.name;
       nav.append(chip);
-
-      const section = document.createElement("section");
-      section.className = "category";
-      section.id = "cat-" + category.id;
-      const heading = document.createElement("h2");
-      heading.textContent = shown.name;
-      const summary = document.createElement("p");
-      summary.className = "category-summary";
-      summary.textContent = shown.summary;
-      const grid = document.createElement("div");
-      grid.className = "grid";
-      const items = products
-        .filter((product) => product.category === category.id)
-        .slice()
-        .sort((a, b) => a.number.localeCompare(b.number));
-      for (const product of items) grid.append(renderCard(product, kept.get(product.sku)));
-      section.append(heading, summary, grid);
-      catalogue.append(section);
     }
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    const items = products.slice().sort((a, b) => a.number.localeCompare(b.number));
+    for (const product of items) grid.append(renderCard(product, kept.get(product.sku)));
+    catalogue.append(grid);
+
+    for (const category of categories) {
+      const marker = document.createElement("div");
+      marker.id = "cat-" + category.id;
+      marker.className = "category";
+      marker.hidden = true;
+      catalogue.append(marker);
+    }
+
+    activeCategory = categoryFromHash();
+    applyFilters();
   }
 
   function addLine(sku, option, qty) {
@@ -851,8 +942,8 @@
     }
   }
 
-  function bind() {
-    $("catalogue").addEventListener("click", (event) => {
+  function bindQty(root) {
+    root.addEventListener("click", (event) => {
       const button = event.target.closest("[data-action]");
       if (!button) return;
       const card = button.closest("[data-sku]");
@@ -872,159 +963,226 @@
         window.setTimeout(() => { button.textContent = t("card.add"); }, 900);
       }
     });
+  }
 
-    $("cart-lines").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-action]");
-      if (!button) return;
-      const row = button.closest("[data-key]");
-      if (!row) return;
-      const key = row.dataset.key;
-      const cart = knownCart();
-      const item = cart.find((line) => lineKey(line.sku, line.option) === key);
-      if (!item) return;
-      if (button.dataset.action === "remove") {
-        writeCart(cart.filter((line) => lineKey(line.sku, line.option) !== key));
-      } else if (button.dataset.action === "inc" || button.dataset.action === "dec") {
-        item.qty = clamp(item.qty + (button.dataset.action === "inc" ? 1 : -1));
-        writeCart(cart);
-      } else {
-        return;
-      }
-      refresh();
-    });
-
-    $("cart-lines").addEventListener("change", (event) => {
-      if (!event.target.matches("[data-qty]")) return;
-      const row = event.target.closest("[data-key]");
-      const cart = knownCart();
-      const item = cart.find((line) => lineKey(line.sku, line.option) === row.dataset.key);
-      if (!item) return;
-      item.qty = clamp(event.target.value);
-      writeCart(cart);
-      refresh();
-    });
-
-    $("checkout-form").addEventListener("submit", async (event) => {
+  function bindSearch() {
+    const form = $("search-form");
+    const input = $("product-search");
+    if (!form || !input) return;
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) {
+      searchQuery = params.get("q").trim().toLowerCase();
+      input.value = params.get("q");
+    }
+    if (PAGE !== "shop") return;
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const form = event.currentTarget;
-      const { data, errors } = validate(form);
-      const cart = knownCart();
-      if (!cart.length) errors.unshift(["", t("err.empty")]);
-      showErrors(errors);
-      if (errors.length) {
-        const first = errors[0][0] && form.querySelector(`[name="${errors[0][0]}"]`);
-        if (first) first.focus();
-        else $("form-errors").focus?.();
-        return;
-      }
-      const button = $("place-order");
-      button.disabled = true;
-      button.textContent = t("form.sending");
-      const items = cart.map((item) => {
-        const product = bySku.get(item.sku);
-        const lineTotal = Number(product.price) * item.qty;
-        return {
-          number: product.number,
-          sku: product.sku,
-          name: product.name,
-          option: item.option,
-          qty: item.qty,
-          unitPrice: Number(product.price),
-          lineTotal
-        };
-      });
-      const endpoint = String(cfg.formEndpoint || "").trim();
-      const order = {
-        reference: makeReference(),
-        business: data.business,
-        contact: data.contact,
-        phone: data.phone,
-        email: data.email,
-        address: data.address,
-        deliveryDate: data.deliveryDate,
-        deliveryDateLabel: data.deliveryDate ? formatDate(data.deliveryDate) : "Not specified",
-        payment: data.payment,
-        notes: data.notes,
-        items,
-        subtotal: items.reduce((sum, item) => sum + item.lineTotal, 0),
-        formResult: endpoint ? "sending" : "skipped"
-      };
-      writeOrder(order);
-      writeCart([]);
-      try {
-        await submitFormEndpoint(order);
-      } finally {
-        button.disabled = false;
-        button.textContent = t("form.place");
-      }
-      if (location.hash === "#confirm") applyView(true);
-      else location.hash = "#confirm";
+      searchQuery = input.value.trim().toLowerCase();
+      if (currentView() !== "shop") location.hash = "#shop";
+      applyFilters();
     });
-
-    $("copy-order").addEventListener("click", async () => {
-      const order = safeOrder(readOrder());
-      if (!order) return;
-      const reference = order.reference;
-      const ok = await copyText(buildOrderText(order));
-      const current = safeOrder(readOrder());
-      if (!current || current.reference !== reference) return;
-      $("copy-status").textContent = ok
-        ? t("confirm.copied")
-        : t("confirm.copyFail");
-    });
-
-    $("print-order").addEventListener("click", () => window.print());
-    window.addEventListener("hashchange", () => {
-      const hash = location.hash.replace(/^#/, "");
-      const major = hash === "" || hash === "shop" || hash === "cart" || hash === "checkout" || hash === "confirm";
-      applyView(major);
+    input.addEventListener("input", () => {
+      searchQuery = input.value.trim().toLowerCase();
+      if (currentView() !== "shop") return;
+      applyFilters();
     });
   }
 
+  function bind() {
+    if ($("catalogue")) bindQty($("catalogue"));
+    if ($("product-buy")) bindQty($("product-buy"));
+
+    if ($("cart-lines")) {
+      $("cart-lines").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const row = button.closest("[data-key]");
+        if (!row) return;
+        const key = row.dataset.key;
+        const cart = knownCart();
+        const item = cart.find((line) => lineKey(line.sku, line.option) === key);
+        if (!item) return;
+        if (button.dataset.action === "remove") {
+          writeCart(cart.filter((line) => lineKey(line.sku, line.option) !== key));
+        } else if (button.dataset.action === "inc" || button.dataset.action === "dec") {
+          item.qty = clamp(item.qty + (button.dataset.action === "inc" ? 1 : -1));
+          writeCart(cart);
+        } else {
+          return;
+        }
+        refresh();
+      });
+
+      $("cart-lines").addEventListener("change", (event) => {
+        if (!event.target.matches("[data-qty]")) return;
+        const row = event.target.closest("[data-key]");
+        const cart = knownCart();
+        const item = cart.find((line) => lineKey(line.sku, line.option) === row.dataset.key);
+        if (!item) return;
+        item.qty = clamp(event.target.value);
+        writeCart(cart);
+        refresh();
+      });
+    }
+
+    if ($("checkout-form")) {
+      $("checkout-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const { data, errors } = validate(form);
+        const cart = knownCart();
+        if (!cart.length) errors.unshift(["", t("err.empty")]);
+        showErrors(errors);
+        if (errors.length) {
+          const first = errors[0][0] && form.querySelector(`[name="${errors[0][0]}"]`);
+          if (first) first.focus();
+          else $("form-errors").focus?.();
+          return;
+        }
+        const button = $("place-order");
+        button.disabled = true;
+        button.textContent = t("form.sending");
+        const items = cart.map((item) => {
+          const product = bySku.get(item.sku);
+          const lineTotal = Number(product.price) * item.qty;
+          return {
+            number: product.number,
+            sku: product.sku,
+            name: product.name,
+            option: item.option,
+            qty: item.qty,
+            unitPrice: Number(product.price),
+            lineTotal
+          };
+        });
+        const endpoint = String(cfg.formEndpoint || "").trim();
+        const order = {
+          reference: makeReference(),
+          business: data.business,
+          contact: data.contact,
+          phone: data.phone,
+          email: data.email,
+          address: data.address,
+          deliveryDate: data.deliveryDate,
+          deliveryDateLabel: data.deliveryDate ? formatDate(data.deliveryDate) : "Not specified",
+          payment: data.payment,
+          notes: data.notes,
+          items,
+          subtotal: items.reduce((sum, item) => sum + item.lineTotal, 0),
+          formResult: endpoint ? "sending" : "skipped"
+        };
+        writeOrder(order);
+        writeCart([]);
+        try {
+          await submitFormEndpoint(order);
+        } finally {
+          button.disabled = false;
+          button.textContent = t("form.place");
+        }
+        if (location.hash === "#confirm") applyView(true);
+        else location.hash = "#confirm";
+      });
+    }
+
+    if ($("copy-order")) {
+      $("copy-order").addEventListener("click", async () => {
+        const order = safeOrder(readOrder());
+        if (!order) return;
+        const reference = order.reference;
+        const ok = await copyText(buildOrderText(order));
+        const current = safeOrder(readOrder());
+        if (!current || current.reference !== reference) return;
+        $("copy-status").textContent = ok
+          ? t("confirm.copied")
+          : t("confirm.copyFail");
+      });
+    }
+
+    if ($("print-order")) $("print-order").addEventListener("click", () => window.print());
+    window.addEventListener("hashchange", () => {
+      if (PAGE !== "shop") return;
+      const hash = location.hash.replace(/^#/, "");
+      const major = hash === "" || hash === "shop" || hash === "cart" || hash === "checkout" || hash === "confirm";
+      applyView(major);
+      if (hash.indexOf("cat-") === 0 || hash === "catalogue" || hash === "shop" || hash === "") {
+        activeCategory = categoryFromHash();
+        applyFilters();
+      }
+    });
+  }
+
+  function fillProductOption() {
+    const mount = $("product-option");
+    const sku = document.body.dataset.sku;
+    const product = sku && bySku.get(sku);
+    if (!mount || !product) return;
+    const option = renderOption(product, null);
+    if (option) mount.append(option);
+  }
+
+  async function loadCatalogue() {
+    const path = (PAGE === "product" ? "../" : "") + "data/products.json";
+    const response = await fetch(path);
+    if (!response.ok) throw new Error("status " + response.status);
+    const data = await response.json();
+    categories = data.categories || [];
+    products = data.products || [];
+    bySku = new Map(products.map((product) => [product.sku, product]));
+    const cleaned = knownCart();
+    if (JSON.stringify(readCart()) !== JSON.stringify(cleaned)) writeCart(cleaned);
+  }
+
+  function showCatalogueError(errorTarget) {
+    const notice = document.createElement("p");
+    notice.className = "notice";
+    const phone = document.createElement("a");
+    phone.href = "tel:" + String(cfg.smsNumber || "0493931508").replace(/\D/g, "");
+    phone.dir = "ltr";
+    phone.textContent = cfg.phoneDisplay || "0493 931 508";
+    const mail = document.createElement("a");
+    const emailAddress = cfg.email || "info@johnnyyes.com.au";
+    mail.href = "mailto:" + emailAddress;
+    mail.textContent = emailAddress;
+    const template = t("catalogue.error");
+    const pattern = /\{(phone|email)\}/g;
+    let last = 0;
+    let match;
+    while ((match = pattern.exec(template))) {
+      if (match.index > last) notice.append(template.slice(last, match.index));
+      notice.append(match[1] === "phone" ? phone : mail);
+      last = match.index + match[0].length;
+    }
+    if (last < template.length) notice.append(template.slice(last));
+    if (errorTarget) errorTarget.replaceChildren(notice);
+  }
+
   async function init() {
+    bindSearch();
     const date = $("delivery-date");
-    const today = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    date.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+    if (date) {
+      const today = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      date.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+    }
     bind();
     try {
-      const response = await fetch("data/products.json");
-      if (!response.ok) throw new Error("status " + response.status);
-      const data = await response.json();
-      categories = data.categories || [];
-      products = data.products || [];
-      bySku = new Map(products.map((product) => [product.sku, product]));
-      const cleaned = knownCart();
-      if (JSON.stringify(readCart()) !== JSON.stringify(cleaned)) writeCart(cleaned);
-      renderCatalogue();
+      await loadCatalogue();
+      if (PAGE === "shop" && $("catalogue")) renderCatalogue();
+      if (PAGE === "product") fillProductOption();
     } catch (error) {
-      const notice = document.createElement("p");
-      notice.className = "notice";
-      const phone = document.createElement("a");
-      phone.href = "tel:" + String(cfg.smsNumber || "0493931508").replace(/\D/g, "");
-      phone.dir = "ltr";
-      phone.textContent = cfg.phoneDisplay || "0493 931 508";
-      const mail = document.createElement("a");
-      const emailAddress = cfg.email || "info@johnnyyes.com.au";
-      mail.href = "mailto:" + emailAddress;
-      mail.textContent = emailAddress;
-      const template = t("catalogue.error");
-      const pattern = /\{(phone|email)\}/g;
-      let last = 0;
-      let match;
-      while ((match = pattern.exec(template))) {
-        if (match.index > last) notice.append(template.slice(last, match.index));
-        notice.append(match[1] === "phone" ? phone : mail);
-        last = match.index + match[0].length;
-      }
-      if (last < template.length) notice.append(template.slice(last));
-      $("catalogue").replaceChildren(notice);
+      if ($("catalogue")) showCatalogueError($("catalogue"));
     }
-    applyView(false);
-    const hash = location.hash.replace(/^#/, "");
-    if (hash.startsWith("cat-") || hash === "catalogue") {
-      const target = document.getElementById(hash);
-      if (target) target.scrollIntoView();
+    if (PAGE === "shop") {
+      applyView(false);
+      const hash = location.hash.replace(/^#/, "");
+      if (hash.startsWith("cat-") || hash === "catalogue") {
+        activeCategory = categoryFromHash();
+        applyFilters();
+        const target = document.getElementById("catalogue");
+        if (target) target.scrollIntoView();
+      }
+    } else {
+      refresh();
     }
   }
 

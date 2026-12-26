@@ -80,6 +80,13 @@
   });
   const vp = (product) => product;
   const vc = (category) => category;
+  const NAV_LABELS = {
+    consumables: "Repair Materials",
+    tools: "Workshop Tools",
+    wheel: "Wheel & Mounting",
+    valve: "Valves & Accessories",
+    wiper: "Wipers & Glass"
+  };
 
   function paymentLabel(value) {
     const keys = {
@@ -243,7 +250,7 @@
     if (!option) return null;
     const label = document.createElement("label");
     label.className = "option";
-    const labelText = option.label;
+    const labelText = option.type === "text" ? option.label + " (optional)" : option.label;
     label.append(labelText);
     const hint = document.createElement("span");
     hint.className = "hint";
@@ -261,14 +268,13 @@
       label.append(hint, select);
       return label;
     }
-    hint.textContent = t("option.optional");
     const input = document.createElement("input");
     input.dataset.option = "";
     input.type = "text";
     input.maxLength = 80;
     input.placeholder = option.placeholder || "";
     if (kept && kept.option) input.value = kept.option.slice(0, 80);
-    label.append(hint, input);
+    label.append(input);
     return label;
   }
 
@@ -330,10 +336,6 @@
       spec.append(line);
     });
     body.append(top, heading, spec);
-    const sku = document.createElement("p");
-    sku.className = "sku";
-    sku.textContent = t("card.sku") + " · " + product.sku;
-    body.append(sku);
     const option = renderOption(product, kept);
     if (option) body.append(option);
 
@@ -465,7 +467,7 @@
       chip.className = "chip";
       chip.href = "#cat-" + category.id;
       chip.dataset.category = category.id;
-      chip.textContent = shown.name;
+      chip.textContent = NAV_LABELS[category.id] || shown.name;
       nav.append(chip);
     }
 

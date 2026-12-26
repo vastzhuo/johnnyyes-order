@@ -14,7 +14,14 @@ INDEX = ROOT / "index.html"
 RETURNS = ROOT / "returns.html"
 SITEMAP = ROOT / "sitemap.xml"
 CATALOGUE_PDF = "https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf"
-ASSET_VERSION = "20261227"
+ASSET_VERSION = "20261227b"
+NAV_LABELS = {
+    "consumables": "Repair Materials",
+    "tools": "Workshop Tools",
+    "wheel": "Wheel & Mounting",
+    "valve": "Valves & Accessories",
+    "wiper": "Wipers & Glass",
+}
 SNIPPET = (ROOT / "stats-worker" / "shop-snippet.html").read_text().strip() + "\n"
 START = "<!-- static-catalogue:start -->"
 END = "<!-- static-catalogue:end -->"
@@ -143,16 +150,27 @@ def core_specs(product, category_name):
     return rows
 
 
-def feature_items(product):
+def product_images(product):
+    images = []
+    if product.get("image"):
+        images.append(product["image"])
+    for extra in product.get("images") or []:
+        if extra and extra not in images:
+            images.append(extra)
+    return images
+
+
+def feature_items(product, summary=""):
     items = spec_parts(product.get("spec") or "")
     description = one_line(product.get("description") or "")
+    skip = {one_line(summary), description}
+    skip.update(one_line(part) for part in re.split(r"(?<=[.!?])\s+", description) if part.strip() and one_line(part) == one_line(summary))
     if description:
         for sentence in re.split(r"(?<=[.!?])\s+", description):
             sentence = sentence.strip()
-            if sentence and sentence not in items:
+            if sentence and sentence not in items and one_line(sentence) not in skip:
                 items.append(sentence)
-    # Keep the list factual and short.
-    return items[:8]
+    return [item for item in items if one_line(item) not in skip][:8]
 
 
 def workshop_note(product):
@@ -174,8 +192,9 @@ def workshop_note(product):
 def category_nav(categories, prefix):
     links = [f'<a class="chip" href="{prefix}index.html#catalogue" data-category="all">All Products</a>']
     for category in categories:
+        label = NAV_LABELS.get(category["id"], category["name"])
         links.append(
-            f'<a class="chip" href="{prefix}index.html#cat-{esc(category["id"])}" data-category="{esc(category["id"])}">{esc(category["name"])}</a>'
+            f'<a class="chip" href="{prefix}index.html#cat-{esc(category["id"])}" data-category="{esc(category["id"])}">{esc(label)}</a>'
         )
     return "\n        ".join(links)
 
@@ -223,7 +242,6 @@ def header_html(prefix, categories):
         <button type="submit" aria-label="Search">Search</button>
       </form>
       <div class="header-actions">
-        <a class="header-phone" href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a>
         <a class="btn btn-navy cart-link" id="cart-link" href="{prefix}index.html#cart"><span>Cart</span> <span id="cart-count">0</span></a>
       </div>
     </div>
@@ -241,12 +259,13 @@ def footer_html(prefix):
     return f'''  <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img class="footer-logo" src="{prefix}images/logo.webp" alt="" width="640" height="479">
+        <span class="footer-logo-badge">
+          <img class="footer-logo" src="{prefix}images/logo.webp" alt="" width="640" height="479">
+        </span>
         <p class="footer-name">Johnny Yes</p>
         <p>Tyre repair &amp; workshop supplies</p>
       </div>
       <div>
-        <p><a href="https://johnnyyes.com.au/">johnnyyes.com.au</a></p>
         <p><a href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a></p>
         <p><a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a></p>
         <p>Melbourne metro delivery only</p>
@@ -254,13 +273,10 @@ def footer_html(prefix):
       </div>
       <div>
         <p><a href="https://johnnyyes.com.au/">Back to johnnyyes.com.au</a></p>
+        <p><a href="{prefix}privacy.html">Privacy Policy</a></p>
+        <p><a href="{prefix}returns.html">Returns &amp; Refunds</a></p>
       </div>
     </div>
-    <p class="wrap footer-legal">
-      <a href="{prefix}privacy.html">Privacy Policy</a>
-      <a href="{prefix}returns.html">Returns &amp; Refunds</a>
-      <span>Melbourne metro delivery only</span>
-    </p>
     <p class="wrap footer-note">Public retail prices in AUD. Johnny confirms the final total and delivery.</p>
   </footer>
   <a id="cart-bar" class="cart-bar" href="{prefix}index.html#cart" hidden><span>View order</span> · <span id="bar-total">$0 AUD</span></a>
@@ -289,7 +305,18 @@ def _product_page(product, products, categories):
         f'          <div class="spec-item"><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>'
         for label, value in specs
     )
-    features = feature_items(product)
+    features = feature_items(product, summary)
+    images = product_images(product)
+    thumbs_html = ""
+    if len(images) > 1:
+        thumbs = "\n".join(
+            f'          <img src="../{esc(src)}" alt="" width="72" height="72">'
+            for src in images
+        )
+        thumbs_html = f'''
+        <div class="thumb-strip" aria-label="Product images">
+{thumbs}
+        </div>'''
     feature_html = "\n".join(f"            <li>{esc(item)}</li>" for item in features)
     note = workshop_note(product)
     note_html = f'\n          <p class="workshop-note">{esc(note)}</p>' if note else ""
@@ -322,10 +349,7 @@ def _product_page(product, products, categories):
     </nav>
     <article class="wrap product-hero">
       <div class="product-gallery">
-        <img class="main-photo" src="../{esc(image)}" alt="{esc(name)}" width="640" height="640">
-        <div class="thumb-strip" aria-label="Product images">
-          <img src="../{esc(image)}" alt="" width="72" height="72">
-        </div>
+        <img class="main-photo" src="../{esc(image)}" alt="{esc(name)}" width="640" height="640">{thumbs_html}
       </div>
       <div class="product-buy" id="product-buy" data-sku="{esc(sku)}">
         <h1>{esc(name)}</h1>

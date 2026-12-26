@@ -14,13 +14,13 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Tyre Repair Supplies Melbourne | Johnny Yes Online Order">
   <meta name="twitter:description" content="Order tyre repair and workshop supplies from Johnny Yes. Delivered across Melbourne metro.">
-  <meta name="theme-color" content="#172554">
+  <meta name="theme-color" content="#0d2137">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261226">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261227">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,21 +33,43 @@
   }
   </script>
 </head>
-<body>
+<body data-page="shop">
   <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a>
+      <a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a>
+      <a class="topbar-back" href="https://johnnyyes.com.au/">Back to johnnyyes.com.au</a>
+    </div>
+  </div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#shop">
+      <a class="brand" href="index.html">
         <img class="logo" src="images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" width="640" height="479">
       </a>
-      <nav class="header-nav" aria-label="Shop">
-        <a href="#shop">Shop</a>
-        <a href="https://johnnyyes.com.au/">Back to johnnyyes.com.au</a>
-        <a class="btn btn-primary phone" href="tel:0493931508"><span class="phone-label">Contact Johnny</span> <bdi dir="ltr">0493 931 508</bdi></a>
+      <form class="header-search" id="search-form" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="product-search">Search products</label>
+        <input id="product-search" name="q" type="search" placeholder="Search products, SKU or pack size" autocomplete="off">
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a>
         <a class="btn btn-navy cart-link" id="cart-link" href="#cart"><span>Cart</span> <span id="cart-count">0</span></a>
-      </nav>
+      </div>
     </div>
   </header>
+  <nav class="category-bar" aria-label="Product categories">
+    <div class="wrap">
+      <div id="category-nav" class="chips">
+        <a class="chip is-active" href="#catalogue" data-category="all">All Products</a>
+        <a class="chip" href="#cat-consumables" data-category="consumables">Tyre Repair Consumables</a>
+        <a class="chip" href="#cat-tools" data-category="tools">Professional Workshop Tools &amp; Kits</a>
+        <a class="chip" href="#cat-wheel" data-category="wheel">Wheel Protection &amp; Mounting</a>
+        <a class="chip" href="#cat-valve" data-category="valve">Valve Tools &amp; Service Accessories</a>
+        <a class="chip" href="#cat-wiper" data-category="wiper">Wiper Blades &amp; Glass Care</a>
+      </div>
+    </div>
+  </nav>
 
   <main id="main">
     <noscript>
@@ -98,16 +120,19 @@
     <section id="shop">
       <div class="hero">
         <div class="wrap hero-inner">
-          <p class="kicker">Repair materials · Tools · Wheel service essentials</p>
-          <h1>Order tyre repair &amp; workshop supplies</h1>
-          <p>Public retail prices for Melbourne workshops and retailers. Delivery across Melbourne metro.</p>
+          <p class="kicker">Melbourne tyre-shop consumables &amp; workshop tools</p>
+          <h1>Johnny Yes workshop supplies</h1>
+          <p>Public retail prices for Melbourne workshops and retailers. Delivery across Melbourne metro. Payment is arranged offline.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#catalogue">Browse products</a>
+            <a class="btn btn-ghost" href="https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf">Download full catalogue (PDF)</a>
           </div>
         </div>
       </div>
       <div class="wrap shop-body">
-        <nav id="category-nav" class="chips" aria-label="Product categories"></nav>
+        <div class="toolbar">
+          <p class="results-count" id="results-count">Loading the catalogue…</p>
+        </div>
         <div id="catalogue">
           <p class="fine">Loading the catalogue…</p>
         </div>
@@ -227,6 +252,7 @@
         <p><a href="tel:0493931508"><bdi dir="ltr">0493 931 508</bdi></a></p>
         <p><a href="mailto:info@johnnyyes.com.au">info@johnnyyes.com.au</a></p>
         <p>Melbourne metro delivery only</p>
+        <p><a href="https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf">Download full catalogue (PDF)</a></p>
       </div>
       <div>
         <p><a href="https://johnnyyes.com.au/">Back to johnnyyes.com.au</a></p>
@@ -246,8 +272,8 @@
     <span>Chat on WhatsApp</span>
   </a>
 
-  <script src="js/config.js?v=20261226"></script>
-  <script src="js/app.js?v=20261226"></script>
+  <script src="js/config.js?v=20261227"></script>
+  <script src="js/app.js?v=20261227"></script>
 <!-- page-stats:start -->
 <!-- page stats -->
 <script>

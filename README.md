@@ -4,7 +4,7 @@ Retail ordering page for [Johnny Yes](https://www.johnnyyes.com.au), a Melbourne
 
 Live shop: https://shop.johnnyyes.com.au/
 
-Delivery is across Melbourne metro only. Payment is arranged offline. The page does not take card payments, and it does not state a GST treatment or a delivery fee. Johnny confirms the final total and delivery.
+Delivery is across Melbourne metro only, and it is free. Customers can pay online with Stripe Checkout (card, Apple Pay, Google Pay) or place an offline order for bank transfer or cash on delivery. The page does not state a GST treatment.
 
 ## Edit products and prices
 
@@ -17,7 +17,7 @@ All retail items live in [`data/products.json`](data/products.json).
   - `"type": "select"` with `choices` when the catalogue names the choices (pack size, scraper colour).
   - `"type": "text"` when the catalogue says there are options but does not list them (cutter shape, wrench size). Leave the price unchanged.
 
-Shop settings, including the contact email, SMS number, and the optional form backend, are in [`js/config.js`](js/config.js).
+Shop settings, including the contact email, SMS number, the optional form backend, and the checkout API base URL, are in [`js/config.js`](js/config.js). Do not put Stripe secret keys in frontend files.
 
 ## Run it locally
 
@@ -39,7 +39,9 @@ No account or API key is required. The browser POSTs JSON. The message includes 
 
 FormSubmit needs a one-time activation. The first submission sends an activation email to `info@johnnyyes.com.au`. Someone has to open that email and click the confirmation link. Until that is done, orders do not arrive as normal messages. After activation, FormSubmit can show a random alias. To hide the inbox address, replace `formEndpoint` with `https://formsubmit.co/ajax/` plus that alias.
 
-If FormSubmit cannot be reached, the confirmation page explains that and still offers email, SMS, and copy. Those three stay on the confirmation page after a successful send as well. Nothing is charged on the site. Johnny confirms the final total and delivery.
+If FormSubmit cannot be reached, the confirmation page explains that and still offers email, SMS, and copy. Those three stay on the confirmation page after a successful send as well.
+
+Online payment posts the cart and customer details to `checkoutApiBase` (`https://johnnyyes-checkout.empty-heart-fbc3.workers.dev`) at `POST /api/create-checkout-session`, then redirects to Stripe Checkout. After payment, Stripe returns to `#confirm?paid=1&session_id=...`. The shop verifies the session with `GET /api/session-status?session_id=...` before clearing the cart or showing Payment Confirmed. Cancelled payments return to `#checkout?cancelled=1` with the cart still saved.
 
 ## GitHub Pages
 

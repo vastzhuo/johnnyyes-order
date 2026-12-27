@@ -14,7 +14,7 @@ INDEX = ROOT / "index.html"
 RETURNS = ROOT / "returns.html"
 SITEMAP = ROOT / "sitemap.xml"
 CATALOGUE_PDF = "https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf"
-ASSET_VERSION = "20261227b"
+ASSET_VERSION = "20261227d"
 NAV_LABELS = {
     "consumables": "Repair Materials",
     "tools": "Workshop Tools",
@@ -277,7 +277,7 @@ def footer_html(prefix):
         <p><a href="{prefix}returns.html">Returns &amp; Refunds</a></p>
       </div>
     </div>
-    <p class="wrap footer-note">Public retail prices in AUD. Johnny confirms the final total and delivery.</p>
+    <p class="wrap footer-note">Public retail prices in AUD. Melbourne metro delivery is free.</p>
   </footer>
   <a id="cart-bar" class="cart-bar" href="{prefix}index.html#cart" hidden><span>View order</span> · <span id="bar-total">$0 AUD</span></a>
   <a class="wa-chat" href="https://wa.me/61493931508" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">

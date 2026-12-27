@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261227b">
+  <link rel="stylesheet" href="css/styles.css?v=20261227d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,7 +121,7 @@
         <div class="wrap hero-inner">
           <p class="kicker">Melbourne tyre-shop consumables &amp; workshop tools</p>
           <h1>Johnny Yes workshop supplies</h1>
-          <p>Public retail prices for Melbourne workshops and retailers. Delivery across Melbourne metro. Payment is arranged offline.</p>
+          <p>Public retail prices for Melbourne workshops and retailers. Free delivery across Melbourne metro. Pay online by card, Apple Pay or Google Pay, or choose bank transfer / cash on delivery.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#catalogue">Browse products</a>
             <a class="btn btn-ghost" href="https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf">Download full catalogue (PDF)</a>
@@ -149,7 +149,7 @@
           <div id="cart-lines"></div>
           <div class="panel totals">
             <p class="subtotal-row"><span>Subtotal</span> <strong id="cart-subtotal">$0 AUD</strong></p>
-            <p class="fine">Public retail prices for Melbourne metro delivery. Johnny confirms the final total and delivery.</p>
+            <p class="fine">Public retail prices. Melbourne metro delivery is free, so you pay the listed AUD item prices.</p>
             <a class="btn btn-primary" href="#checkout">Continue to checkout</a>
           </div>
         </div>
@@ -159,14 +159,34 @@
     <section id="checkout" hidden>
       <div class="wrap page">
         <h2 class="page-title">Checkout</h2>
-        <p class="lede">Melbourne metro delivery. Payment is arranged offline, and there is no card payment on this site.</p>
+        <p class="lede">Melbourne metro delivery is free. Pay the listed AUD item prices online, or send an offline order for bank transfer or cash on delivery.</p>
+        <div id="checkout-cancelled" class="notice notice-cancel" role="status" hidden>
+          Payment was cancelled — your cart is still saved. You can try again or choose Pay Offline.
+        </div>
         <div class="checkout-layout">
           <form id="checkout-form" novalidate>
             <div id="form-errors" class="form-errors" role="alert" hidden></div>
-            <div class="notice">
-              <strong>Payment is arranged offline.</strong>
-              <span>There is no card payment on this site. Johnny confirms the final total and delivery after you send the order.</span>
-            </div>
+            <div id="pay-error" class="form-errors" role="alert" hidden></div>
+
+            <fieldset class="field pay-mode-field" id="pay-mode-field">
+              <legend><span>Payment method</span> <span class="req">Required</span></legend>
+              <div class="pay-methods">
+                <label class="pay-method">
+                  <input type="radio" name="payMode" value="online" checked>
+                  <span>
+                    <strong>Pay Online (Card, Apple Pay, Google Pay)</strong>
+                    <span class="hint">Powered by Stripe. You pay the listed AUD item prices.</span>
+                  </span>
+                </label>
+                <label class="pay-method">
+                  <input type="radio" name="payMode" value="offline">
+                  <span>
+                    <strong>Pay Offline (Bank Transfer / Cash on Delivery)</strong>
+                    <span class="hint">Send the order now and arrange payment with Johnny.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
 
             <div class="field">
               <label for="business"><span>Business / shop name</span> <span class="req">Required</span></label>
@@ -187,7 +207,7 @@
             <div class="field">
               <label for="address"><span>Delivery address (Melbourne metro)</span> <span class="req">Required</span></label>
               <textarea id="address" name="address" rows="3" maxlength="240" autocomplete="street-address" placeholder="Street, suburb, VIC postcode" required></textarea>
-              <p class="hint">Delivery is across Melbourne metro only.</p>
+              <p class="hint">Delivery is across Melbourne metro only, and it is free.</p>
             </div>
             <div class="field">
               <label for="delivery-date"><span>Preferred delivery date</span> <span class="optional">Optional</span></label>
@@ -197,15 +217,15 @@
               <label for="notes"><span>Notes</span> <span class="optional">Optional</span></label>
               <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Gate codes, workshop hours, or anything Johnny should know"></textarea>
             </div>
-            <fieldset class="field" id="payment-field">
+            <fieldset class="field" id="payment-field" hidden>
               <legend><span>Payment preference</span> <span class="req">Required</span></legend>
-              <p class="hint">Johnny arranges payment with you. There is no card payment on this site.</p>
-              <label class="choice"><input type="radio" name="payment" value="Bank transfer" required> <span>Bank transfer</span></label>
+              <p class="hint">Johnny arranges bank transfer or cash on delivery with you after the order is sent.</p>
+              <label class="choice"><input type="radio" name="payment" value="Bank transfer"> <span>Bank transfer</span></label>
               <label class="choice"><input type="radio" name="payment" value="Cash on delivery"> <span>Cash on delivery</span></label>
             </fieldset>
             <input class="honey" id="order-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-primary btn-block" id="place-order" type="submit">Place order</button>
-            <p class="hint">Press Place order to send this order to Johnny at info@johnnyyes.com.au. Nothing is charged on this site. Johnny confirms the final total and delivery.</p>
+            <button class="btn btn-primary btn-block" id="place-order" type="submit">Pay Now with Stripe</button>
+            <p class="hint" id="checkout-submit-hint">You will be redirected to Stripe Checkout to pay the listed AUD total. Card details are entered on Stripe, not on this site.</p>
             <p class="hint">By placing an order you agree to our <a href="returns.html">Returns &amp; Refunds</a> policy and <a href="privacy.html">Privacy Policy</a>.</p>
           </form>
           <aside class="panel summary-card">
@@ -220,21 +240,44 @@
     <section id="confirm" hidden>
       <div class="wrap page">
         <p class="print-only">Johnny Yes · Tyre repair &amp; workshop supplies · 0493 931 508 · info@johnnyyes.com.au · Melbourne metro delivery</p>
-        <p class="kicker" id="confirm-kicker">Order prepared</p>
-        <h2 class="page-title" id="order-reference">Order</h2>
-        <p id="send-status" class="notice"></p>
-        <div class="actions no-print">
-          <a id="send-email" class="btn btn-primary" href="mailto:info@johnnyyes.com.au">Email Johnny</a>
-          <a id="send-sms" class="btn btn-navy" href="sms:0493931508">Text Johnny</a>
-          <button id="copy-order" class="btn btn-ghost" type="button">Copy order</button>
-          <button id="print-order" class="btn btn-ghost" type="button">Print</button>
+        <div id="confirm-loading" hidden>
+          <p class="kicker">Payment</p>
+          <h2 class="page-title">Verifying payment</h2>
+          <p class="notice">Checking this Stripe payment with Johnny Yes. Please wait.</p>
         </div>
-        <p id="copy-status" class="fine no-print" role="status"></p>
-        <p class="fine no-print">If the email or messages app cuts the text short, use Copy order and paste the full summary.</p>
-        <div id="order-details" class="panel"></div>
-        <h2>Message to send</h2>
-        <pre id="order-text" class="order-text"></pre>
-        <p class="no-print"><a href="#shop">Back to the catalogue</a></p>
+        <div id="confirm-paid" hidden>
+          <p class="kicker" id="paid-kicker">Payment Confirmed</p>
+          <h2 class="page-title" id="paid-reference">Payment Confirmed</h2>
+          <p id="paid-status" class="notice notice-ok">Payment Confirmed. Johnny Yes (info@johnnyyes.com.au) has received the paid order.</p>
+          <div id="paid-details" class="panel"></div>
+          <div class="actions no-print">
+            <button id="print-paid" class="btn btn-ghost" type="button">Print</button>
+          </div>
+          <p class="no-print"><a href="#shop">Back to the catalogue</a></p>
+        </div>
+        <div id="confirm-pending" hidden>
+          <p class="kicker">Payment pending</p>
+          <h2 class="page-title">Payment not confirmed</h2>
+          <p id="pending-status" class="notice"></p>
+          <p class="no-print"><a href="#checkout">Return to checkout</a> · <a href="#shop">Back to the catalogue</a></p>
+        </div>
+        <div id="confirm-offline">
+          <p class="kicker" id="confirm-kicker">Order prepared</p>
+          <h2 class="page-title" id="order-reference">Order</h2>
+          <p id="send-status" class="notice"></p>
+          <div class="actions no-print">
+            <a id="send-email" class="btn btn-primary" href="mailto:info@johnnyyes.com.au">Email Johnny</a>
+            <a id="send-sms" class="btn btn-navy" href="sms:0493931508">Text Johnny</a>
+            <button id="copy-order" class="btn btn-ghost" type="button">Copy order</button>
+            <button id="print-order" class="btn btn-ghost" type="button">Print</button>
+          </div>
+          <p id="copy-status" class="fine no-print" role="status"></p>
+          <p class="fine no-print">If the email or messages app cuts the text short, use Copy order and paste the full summary.</p>
+          <div id="order-details" class="panel"></div>
+          <h2>Message to send</h2>
+          <pre id="order-text" class="order-text"></pre>
+          <p class="no-print"><a href="#shop">Back to the catalogue</a></p>
+        </div>
       </div>
     </section>
   </main>
@@ -260,7 +303,7 @@
         <p><a href="returns.html">Returns &amp; Refunds</a></p>
       </div>
     </div>
-    <p class="wrap footer-note">Public retail prices in AUD. Johnny confirms the final total and delivery.</p>
+    <p class="wrap footer-note">Public retail prices in AUD. Melbourne metro delivery is free.</p>
   </footer>
 
   <a id="cart-bar" class="cart-bar" href="#cart" hidden><span>View order</span> · <span id="bar-total">$0 AUD</span></a>
@@ -269,8 +312,8 @@
     <span>Chat on WhatsApp</span>
   </a>
 
-  <script src="js/config.js?v=20261227b"></script>
-  <script src="js/app.js?v=20261227b"></script>
+  <script src="js/config.js?v=20261227d"></script>
+  <script src="js/app.js?v=20261227d"></script>
 <!-- page-stats:start -->
 <!-- page stats -->
 <script>

@@ -241,7 +241,7 @@
       "sku": "JY-M010",
       "price": 25,
       "category": "wheel",
-      "image": "images/products/19-tech-wheel-weights-5g-10g.png",
+      "image": "images/products/19-tech-wheel-weights-5g-10g.png?v=20261227c",
       "description": "TECH adhesive steel wheel weights with mixed 5 g and 10 g segments. One box holds 45 strips. Sold per box. Not the JY-M004 V350 pack (4 boxes of 100 strips)."
     },
     {
@@ -261,7 +261,7 @@
       "sku": "JY-M014",
       "price": 25,
       "category": "valve",
-      "image": "images/products/22-copper-valve-cores.png",
+      "image": "images/products/22-copper-valve-cores.png?v=20261227c",
       "description": "Brass tyre valve cores, 400 pieces per box. Sold per box."
     },
     {
@@ -351,7 +351,7 @@
       "sku": "JY-A007",
       "price": 12,
       "category": "wiper",
-      "image": "images/products/ultra-premium-series-wiper-blade.png",
+      "image": "images/products/ultra-premium-series-wiper-blade.png?v=20261227c",
       "description": "Premium series wiper blade, designed for a clean, quiet and smooth wipe, with all-weather durability and a modern aerodynamic design. Suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
@@ -361,7 +361,7 @@
       "sku": "JY-A008",
       "price": 8,
       "category": "wiper",
-      "image": "images/products/essential-entry-series-wiper-blade.png",
+      "image": "images/products/essential-entry-series-wiper-blade.png?v=20261227c",
       "description": "Entry series wiper blade for everyday, reliable wiping. An affordable option, suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
@@ -371,7 +371,7 @@
       "sku": "JY-A009",
       "price": 6,
       "category": "wiper",
-      "image": "images/products/rear-wiper-blade.png",
+      "image": "images/products/rear-wiper-blade.png?v=20261227c",
       "description": "Rear wiper blade for clear rear visibility, with reliable performance, wide vehicle fitment and straightforward installation. Suitable for a wide range of vehicles. Sold each. Please include your vehicle make, model and year, or the blade length, in the order notes."
     },
     {
@@ -381,7 +381,7 @@
       "sku": "JY-A010",
       "price": 60,
       "category": "wiper",
-      "image": "images/products/premium-windscreen-cleaner-concentrate.png",
+      "image": "images/products/premium-windscreen-cleaner-concentrate.png?v=20261227c",
       "description": "Premium windscreen cleaner concentrate. A cleaning formula for dirt, bugs and grime, intended to leave a streak-free finish and suitable for all seasons. Each 30 ml bottle makes up to 3 litres. Sold per box of 40 bottles."
     },
     {
@@ -391,7 +391,7 @@
       "sku": "JY-A011",
       "price": 50,
       "category": "wiper",
-      "image": "images/products/wiper-refill.png",
+      "image": "images/products/wiper-refill.png?v=20261227c",
       "description": "Wiper refill, a convenient refill option for a reliable, streak-free wipe. Suitable for a wide range of vehicles. Sold per box of 20."
     },
     {
@@ -401,7 +401,7 @@
       "sku": "JY-A012",
       "price": 18,
       "category": "wiper",
-      "image": "images/products/glass-polishing-compound.png",
+      "image": "images/products/glass-polishing-compound.png?v=20261227c",
       "description": "Glass polishing compound, intended to help remove bonded contaminants and restore glass clarity, with a smooth, streak-free finish. May help improve night and wet-weather visibility. Suitable for use on glass surfaces. 120 ml bottle. Sold per bottle."
     }
   ]

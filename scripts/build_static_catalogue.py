@@ -14,7 +14,7 @@ INDEX = ROOT / "index.html"
 RETURNS = ROOT / "returns.html"
 SITEMAP = ROOT / "sitemap.xml"
 CATALOGUE_PDF = "https://cloud.katana.nexigen.digital/katana/umr2yGCsjcS7lfKIWHb0xgmne2IfmbdqoFZWhesy.pdf"
-ASSET_VERSION = "20261227d"
+ASSET_VERSION = "20261227e"
 NAV_LABELS = {
     "consumables": "Repair Materials",
     "tools": "Workshop Tools",
@@ -234,7 +234,7 @@ def header_html(prefix, categories):
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{prefix}index.html">
-        <img class="logo" src="{prefix}images/logo.webp" alt="Johnny Yes Automotive Tyre Repair Supplies" width="640" height="479">
+        <img class="logo" src="{prefix}images/logo.png?v={ASSET_VERSION}" alt="Johnny Yes Automotive Tyre Repair Supplies" width="640" height="478">
       </a>
       <form class="header-search" id="search-form" action="{prefix}index.html" method="get" role="search">
         <label class="visually-hidden" for="product-search">Search products</label>
@@ -260,7 +260,7 @@ def footer_html(prefix):
     <div class="wrap footer-grid">
       <div>
         <span class="footer-logo-badge">
-          <img class="footer-logo" src="{prefix}images/logo.webp" alt="" width="640" height="479">
+          <img class="footer-logo" src="{prefix}images/logo.png?v={ASSET_VERSION}" alt="" width="640" height="478">
         </span>
         <p class="footer-name">Johnny Yes</p>
         <p>Tyre repair &amp; workshop supplies</p>

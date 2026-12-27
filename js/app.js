@@ -1,6 +1,7 @@
 (function () {
   const CART_KEY = "johnnyyes-cart-v1";
   const ORDER_KEY = "johnnyyes-order-last";
+  const PENDING_KEY = "johnnyyes-checkout-pending";
   const cfg = window.JOHNNYYES || {};
   const PAGE = document.body && document.body.dataset.page ? document.body.dataset.page : "shop";
   const ROOT = PAGE === "product" ? ".." : ".";
@@ -28,7 +29,10 @@
     "option.optional": "Optional.",
     "cart.subtotal": "Subtotal",
     "checkout.empty": "Your order is empty.",
-    "checkout.note": "Melbourne metro delivery. Johnny confirms the final total and delivery. Payment is arranged offline.",
+    "checkout.note": "Melbourne metro delivery is free. You pay the listed AUD item prices.",
+    "checkout.shipping": "Melbourne metro delivery",
+    "checkout.free": "$0.00 (Free)",
+    "checkout.total": "Total",
     "errors.intro": "Please fix the following:",
     "err.business": "Enter the business or shop name.",
     "err.contact": "Enter a contact name.",
@@ -38,8 +42,13 @@
     "err.date": "Choose today or a future delivery date, or leave it blank.",
     "err.payment": "Choose how you would like to pay.",
     "err.empty": "Your order is empty.",
-    "form.place": "Place order",
+    "form.place": "Place Offline Order",
+    "form.pay": "Pay Now with Stripe",
     "form.sending": "Sending order…",
+    "form.redirecting": "Redirecting to Stripe Checkout...",
+    "form.offlineHint": "Press Place Offline Order to send this order to Johnny at info@johnnyyes.com.au. Nothing is charged on this site.",
+    "form.onlineHint": "You will be redirected to Stripe Checkout to pay the listed AUD total. Card details are entered on Stripe, not on this site.",
+    "pay.onlineError": "Online payment could not be started. Please try again, or switch to Pay Offline.",
     "title.shop": "Tyre Repair Supplies Melbourne | Johnny Yes Online Order",
     "title.cart": "Your order | Johnny Yes",
     "title.checkout": "Checkout | Johnny Yes",
@@ -52,7 +61,7 @@
     "confirm.status.sending": "Sending your order to Johnny…",
     "confirm.status.sent": "Your order was received. Johnny will confirm the final total and delivery. Nothing has been charged on this site. Email, text, and copy below are there if you want another copy.",
     "confirm.status.failed": "The order could not be sent. You may be offline, or the form service did not accept it. Use Email, Text, or Copy below to send this order to Johnny. Nothing has been charged.",
-    "confirm.status.prepared": "This order stays on this device until you send it. Email, text, or copy it to Johnny. Nothing has been charged, and there is no card payment on this site.",
+    "confirm.status.prepared": "This order stays on this device until you send it. Email, text, or copy it to Johnny. Nothing has been charged for this offline order.",
     "confirm.copied": "Order copied.",
     "confirm.copyFail": "Could not copy automatically. Select the message below and copy it.",
     "details.business": "Business",
@@ -69,9 +78,12 @@
     "details.notSpecified": "Not specified",
     "details.items": "Items",
     "details.subtotal": "Subtotal",
-    "details.note": "Public retail prices. Johnny confirms the final total and delivery. There is no card payment on this site.",
+    "details.note": "Public retail prices. Melbourne metro delivery is free.",
+    "details.shipping": "Melbourne metro delivery",
+    "details.total": "Total paid",
     "pay.bank": "Bank transfer",
     "pay.cod": "Cash on delivery",
+    "pay.online": "Pay Online (Card, Apple Pay, Google Pay)",
     "catalogue.error": "The catalogue could not be loaded. Call Johnny on {phone} or email {email}."
   };
   const t = (key) => (Object.prototype.hasOwnProperty.call(COPY, key) ? COPY[key] : key);
@@ -91,9 +103,38 @@
   function paymentLabel(value) {
     const keys = {
       "Bank transfer": "pay.bank",
-      "Cash on delivery": "pay.cod"
+      "Cash on delivery": "pay.cod",
+      "Pay Online (Card, Apple Pay, Google Pay)": "pay.online"
     };
     return keys[value] ? t(keys[value]) : value;
+  }
+
+  function checkoutApiUrl(path) {
+    const base = String(cfg.checkoutApiBase || "").replace(/\/$/, "");
+    return base + path;
+  }
+
+  function parseHash() {
+    const raw = String(location.hash || "").replace(/^#/, "");
+    const qIndex = raw.indexOf("?");
+    const route = qIndex === -1 ? raw : raw.slice(0, qIndex);
+    const query = new URLSearchParams(qIndex === -1 ? "" : raw.slice(qIndex + 1));
+    return { route, query };
+  }
+
+  function selectedPayMode() {
+    const checked = document.querySelector('input[name="payMode"]:checked');
+    return checked && checked.value === "offline" ? "offline" : "online";
+  }
+
+  function sessionIdFromQuery(query) {
+    const value = query && query.get("session_id");
+    return value && /^cs_[A-Za-z0-9_]+$/.test(value) ? value : "";
+  }
+
+  function paidReturnRequested() {
+    const parsed = parseHash();
+    return parsed.route === "confirm" && (parsed.query.get("paid") === "1" || Boolean(sessionIdFromQuery(parsed.query)));
   }
 
   function money(amount) {
@@ -151,9 +192,27 @@
     sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
   }
 
+  function readPending() {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null");
+      if (!pending || !pending.reference || !Array.isArray(pending.items)) return null;
+      return pending;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writePending(order) {
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify(order));
+  }
+
+  function clearPending() {
+    sessionStorage.removeItem(PENDING_KEY);
+  }
+
   function currentView() {
-    const hash = location.hash.replace(/^#/, "");
-    if (hash === "cart" || hash === "checkout" || hash === "confirm") return hash;
+    const route = parseHash().route;
+    if (route === "cart" || route === "checkout" || route === "confirm") return route;
     return "shop";
   }
 
@@ -226,7 +285,7 @@
       name = "cart";
       history.replaceState(null, "", "#cart");
     }
-    if (name === "confirm" && !readOrder()) {
+    if (name === "confirm" && !readOrder() && !paidReturnRequested() && !readPending()) {
       name = "shop";
       history.replaceState(null, "", "#shop");
     }
@@ -240,6 +299,7 @@
       checkout: t("title.checkout")
     };
     if (titles[name]) document.title = titles[name];
+    if (name === "checkout") prepareCheckout();
     if (name === "confirm") renderConfirm();
     refresh();
     if (scroll) window.scrollTo(0, 0);
@@ -607,10 +667,59 @@
     const subtotalValue = document.createElement("strong");
     subtotalValue.textContent = money(cartSubtotal(cart)) + " AUD";
     subtotal.append(subtotalLabel, subtotalValue);
+    const shipping = document.createElement("p");
+    shipping.className = "ship-row";
+    const shippingLabel = document.createElement("span");
+    shippingLabel.textContent = t("checkout.shipping");
+    const shippingValue = document.createElement("strong");
+    shippingValue.textContent = t("checkout.free");
+    shipping.append(shippingLabel, shippingValue);
+    const total = document.createElement("p");
+    total.className = "total-row";
+    const totalLabel = document.createElement("span");
+    totalLabel.textContent = t("checkout.total");
+    const totalValue = document.createElement("strong");
+    totalValue.textContent = money(cartSubtotal(cart)) + " AUD";
+    total.append(totalLabel, totalValue);
     const note = document.createElement("p");
     note.className = "fine";
     note.textContent = t("checkout.note");
-    summary.append(list, subtotal, note);
+    summary.append(list, subtotal, shipping, total, note);
+    updatePlaceOrderButton();
+  }
+
+  function updatePlaceOrderButton() {
+    const button = $("place-order");
+    const hint = $("checkout-submit-hint");
+    const offlineField = $("payment-field");
+    if (!button) return;
+    const online = selectedPayMode() === "online";
+    if (offlineField) offlineField.hidden = online;
+    const total = money(cartSubtotal(knownCart())) + " AUD";
+    if (!button.disabled) {
+      button.textContent = online ? t("form.pay") + " · " + total : t("form.place");
+    }
+    if (hint) hint.textContent = online ? t("form.onlineHint") : t("form.offlineHint");
+  }
+
+  function restorePendingForm() {
+    const form = $("checkout-form");
+    const pending = readPending();
+    if (!form || !pending) return;
+    if (!form.business.value && pending.business) form.business.value = pending.business;
+    if (!form.contact.value && pending.contact) form.contact.value = pending.contact;
+    if (!form.phone.value && pending.phone) form.phone.value = pending.phone;
+    if (!form.email.value && pending.email) form.email.value = pending.email;
+    if (!form.address.value && pending.address) form.address.value = pending.address;
+    if (!form.deliveryDate.value && pending.deliveryDate) form.deliveryDate.value = pending.deliveryDate;
+    if (!form.notes.value && pending.notes) form.notes.value = pending.notes;
+  }
+
+  function prepareCheckout() {
+    const banner = $("checkout-cancelled");
+    if (banner) banner.hidden = parseHash().query.get("cancelled") !== "1";
+    restorePendingForm();
+    updatePlaceOrderButton();
   }
 
   function formatDate(iso) {
@@ -632,10 +741,15 @@
   }
 
   function buildOrderText(order) {
+    const paidOnline = order.payment === "Pay Online (Card, Apple Pay, Google Pay)" || order.formResult === "paid";
     const lines = [
       `Johnny Yes order ${order.reference}`,
-      "Retail order. Payment is arranged offline. There is no card payment on this site.",
-      "Johnny confirms the final total and delivery.",
+      paidOnline
+        ? "Paid online with Stripe. Melbourne metro delivery is free."
+        : "Retail order. Payment is arranged offline by bank transfer or cash on delivery.",
+      paidOnline
+        ? "Johnny Yes has received the paid order."
+        : "Johnny confirms delivery after the order is sent.",
       "",
       `Business: ${order.business}`,
       `Contact: ${order.contact}`,
@@ -655,7 +769,8 @@
     }
     lines.push("");
     lines.push(`Subtotal: ${money(order.subtotal)} AUD`);
-    lines.push("Public retail prices. Johnny confirms the final total and delivery.");
+    lines.push("Melbourne metro delivery: $0.00 (Free)");
+    lines.push(`${paidOnline ? "Total paid" : "Total"}: ${money(order.paidTotal != null ? order.paidTotal : order.subtotal)} AUD`);
     return lines.join("\n");
   }
 
@@ -679,7 +794,7 @@
 
   function safeOrder(order) {
     if (!order || typeof order !== "object" || !Array.isArray(order.items)) return null;
-    const payments = ["Bank transfer", "Cash on delivery"];
+    const payments = ["Bank transfer", "Cash on delivery", "Pay Online (Card, Apple Pay, Google Pay)"];
     const items = [];
     for (const raw of order.items) {
       const product = raw && bySku.get(resolveSku(raw.sku));
@@ -711,6 +826,8 @@
       notes: clip(order.notes, 500),
       items,
       subtotal: items.reduce((sum, item) => sum + item.lineTotal, 0),
+      paidTotal: Number.isFinite(Number(order.paidTotal)) ? Number(order.paidTotal) : null,
+      sessionId: clip(order.sessionId, 120),
       formResult: order.formResult,
       formError: clip(order.formError, 200)
     };
@@ -760,10 +877,220 @@
     const subtotalValue = document.createElement("strong");
     subtotalValue.textContent = money(order.subtotal) + " AUD";
     subtotal.append(subtotalLabel, subtotalValue);
+    const shipping = document.createElement("p");
+    shipping.className = "ship-row";
+    const shippingLabel = document.createElement("span");
+    shippingLabel.textContent = t("details.shipping");
+    const shippingValue = document.createElement("strong");
+    shippingValue.textContent = t("checkout.free");
+    shipping.append(shippingLabel, shippingValue);
     const note = document.createElement("p");
     note.className = "fine";
     note.textContent = t("details.note");
-    root.append(list, heading, items, subtotal, note);
+    root.append(list, heading, items, subtotal, shipping, note);
+  }
+
+  function showConfirmPanel(name) {
+    const panels = {
+      loading: $("confirm-loading"),
+      paid: $("confirm-paid"),
+      pending: $("confirm-pending"),
+      offline: $("confirm-offline")
+    };
+    for (const [key, panel] of Object.entries(panels)) {
+      if (panel) panel.hidden = key !== name;
+    }
+  }
+
+  function sessionIsPaid(data) {
+    if (!data || typeof data !== "object") return false;
+    if (data.paid === true) return true;
+    const payment = data.payment_status || data.paymentStatus || "";
+    if (payment === "paid") return true;
+    if (data.status === "complete" && payment !== "unpaid") return true;
+    return false;
+  }
+
+  function paidAmountFromSession(data, fallback) {
+    if (data && data.amountTotal != null && data.amountTotal !== "") {
+      const value = Number(data.amountTotal);
+      if (Number.isFinite(value)) return value;
+    }
+    if (data && data.amount_total != null && data.amount_total !== "") {
+      const cents = Number(data.amount_total);
+      if (Number.isFinite(cents)) return cents / 100;
+    }
+    return fallback;
+  }
+
+  function contactBits() {
+    const phone = cfg.phoneDisplay || "0493 931 508";
+    const emailAddress = cfg.email || "info@johnnyyes.com.au";
+    return { phone, emailAddress };
+  }
+
+  function renderPaidDetails(order, session) {
+    const root = $("paid-details");
+    if (!root) return;
+    root.replaceChildren();
+    const amount = paidAmountFromSession(session, order && order.subtotal);
+    const reference = (session && (session.reference || session.client_reference_id)) || (order && order.reference) || "";
+    const rows = [];
+    if (reference) rows.push(["Order reference", reference]);
+    rows.push(["Amount paid", money(amount) + " AUD"]);
+    if (order) {
+      rows.push(
+        [t("details.business"), order.business],
+        [t("details.contact"), order.contact],
+        [t("details.phone"), order.phone],
+        [t("details.email"), order.email],
+        [t("details.delivery"), t("details.metro")],
+        [t("details.address"), order.address],
+        [t("details.date"), customerDate(order)],
+        [t("details.payment"), paymentLabel(order.payment)],
+        [t("details.notes"), order.notes || t("details.none")]
+      );
+    } else if (session && (session.customerEmail || session.customer_email)) {
+      rows.push([t("details.email"), session.customerEmail || session.customer_email]);
+    }
+    const list = document.createElement("dl");
+    for (const [label, value] of rows) {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const detail = document.createElement("dd");
+      detail.textContent = value;
+      row.append(term, detail);
+      list.append(row);
+    }
+    root.append(list);
+    const items = (order && order.items) || [];
+    if (items.length) {
+      const heading = document.createElement("h2");
+      heading.textContent = t("details.items");
+      const itemList = document.createElement("ul");
+      itemList.className = "lines";
+      for (const item of items) {
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = item.number + " " + item.sku + " " + displayName(item) + (item.option ? " (" + item.option + ")" : "") + " × " + item.qty;
+        const lineAmount = document.createElement("span");
+        lineAmount.textContent = money(item.lineTotal);
+        li.append(label, lineAmount);
+        itemList.append(li);
+      }
+      root.append(heading, itemList);
+    } else if (session && Array.isArray(session.items) && session.items.length) {
+      const heading = document.createElement("h2");
+      heading.textContent = t("details.items");
+      const itemList = document.createElement("ul");
+      itemList.className = "lines";
+      for (const item of session.items) {
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = (item.name || "Item") + " × " + (item.qty || 1);
+        const lineAmount = document.createElement("span");
+        lineAmount.textContent = item.amount ? "$" + item.amount : "";
+        li.append(label, lineAmount);
+        itemList.append(li);
+      }
+      root.append(heading, itemList);
+    }
+    const shipping = document.createElement("p");
+    shipping.className = "ship-row";
+    shipping.append(Object.assign(document.createElement("span"), { textContent: t("details.shipping") }));
+    shipping.append(Object.assign(document.createElement("strong"), { textContent: t("checkout.free") }));
+    const total = document.createElement("p");
+    total.className = "total-row";
+    total.append(Object.assign(document.createElement("span"), { textContent: t("details.total") }));
+    total.append(Object.assign(document.createElement("strong"), { textContent: money(amount) + " AUD" }));
+    const note = document.createElement("p");
+    note.className = "fine";
+    note.textContent = "Johnny Yes (" + (cfg.email || "info@johnnyyes.com.au") + ") has received the paid order.";
+    root.append(shipping, total, note);
+  }
+
+  function renderPendingPayment(sessionId, session, errorText) {
+    showConfirmPanel("pending");
+    document.title = "Payment not confirmed | Johnny Yes";
+    const status = $("pending-status");
+    if (!status) return;
+    const { phone, emailAddress } = contactBits();
+    const pending = readPending();
+    const reference = (session && (session.reference || session.client_reference_id)) || (pending && pending.reference) || "";
+    const bits = [
+      "Payment has not been confirmed. This page does not treat the order as paid."
+    ];
+    if (reference) bits.push("Order reference: " + reference + ".");
+    if (sessionId) bits.push("Stripe session: " + sessionId + ".");
+    if (errorText) bits.push(errorText);
+    bits.push("If you were charged, or you need help finishing this order, call Johnny on " + phone + " or email " + emailAddress + ".");
+    status.textContent = bits.join(" ");
+  }
+
+  let paidVerifyToken = 0;
+
+  async function verifyPaidReturn() {
+    const sessionId = sessionIdFromQuery(parseHash().query);
+    const token = ++paidVerifyToken;
+    showConfirmPanel("loading");
+    document.title = "Verifying payment | Johnny Yes";
+    if (!sessionId) {
+      renderPendingPayment("", null, "The payment session ID is missing.");
+      return;
+    }
+    try {
+      const response = await fetch(checkoutApiUrl("/api/session-status?session_id=" + encodeURIComponent(sessionId)), {
+        headers: { "Accept": "application/json" }
+      });
+      let payload = null;
+      try { payload = await response.json(); } catch (parseError) { payload = null; }
+      if (token !== paidVerifyToken) return;
+      if (!response.ok || !payload || payload.error) {
+        renderPendingPayment(sessionId, payload, (payload && payload.error) || "The payment could not be verified.");
+        return;
+      }
+      if (!sessionIsPaid(payload)) {
+        renderPendingPayment(sessionId, payload, "Stripe still reports this payment as unpaid.");
+        return;
+      }
+      const pending = safeOrder(readPending()) || safeOrder(readOrder());
+      const amount = paidAmountFromSession(payload, pending ? pending.subtotal : 0);
+      const order = pending || {
+        reference: payload.reference || payload.client_reference_id || sessionId,
+        business: "",
+        contact: "",
+        phone: "",
+        email: payload.customerEmail || payload.customer_email || "",
+        address: "",
+        deliveryDate: "",
+        deliveryDateLabel: "Not specified",
+        payment: "Pay Online (Card, Apple Pay, Google Pay)",
+        notes: "",
+        items: [],
+        subtotal: amount
+      };
+      order.payment = "Pay Online (Card, Apple Pay, Google Pay)";
+      order.formResult = "paid";
+      order.paidTotal = amount;
+      order.sessionId = sessionId;
+      if (payload.reference) order.reference = payload.reference;
+      writeOrder(order);
+      writeCart([]);
+      clearPending();
+      refresh();
+      showConfirmPanel("paid");
+      document.title = tf("title.confirm", { ref: order.reference });
+      if ($("paid-kicker")) $("paid-kicker").textContent = "Payment Confirmed";
+      if ($("paid-reference")) $("paid-reference").textContent = "Payment Confirmed · " + order.reference;
+      if ($("paid-status")) {
+        $("paid-status").textContent = "Payment Confirmed. Johnny Yes (" + (cfg.email || "info@johnnyyes.com.au") + ") has received the paid order.";
+      }
+      renderPaidDetails(order, payload);
+    } catch (error) {
+      if (token !== paidVerifyToken) return;
+      renderPendingPayment(sessionId, null, "The payment could not be verified. Check your connection and try again.");
+    }
   }
 
   function paintFormStatus(order) {
@@ -786,8 +1113,41 @@
   }
 
   function renderConfirm() {
+    if (paidReturnRequested()) {
+      const existing = safeOrder(readOrder());
+      const sessionId = sessionIdFromQuery(parseHash().query);
+      if (existing && existing.formResult === "paid" && existing.sessionId && existing.sessionId === sessionId) {
+        showConfirmPanel("paid");
+        document.title = tf("title.confirm", { ref: existing.reference });
+        if ($("paid-kicker")) $("paid-kicker").textContent = "Payment Confirmed";
+        if ($("paid-reference")) $("paid-reference").textContent = "Payment Confirmed · " + existing.reference;
+        if ($("paid-status")) {
+          $("paid-status").textContent = "Payment Confirmed. Johnny Yes (" + (cfg.email || "info@johnnyyes.com.au") + ") has received the paid order.";
+        }
+        renderPaidDetails(existing, {
+          reference: existing.reference,
+          amountTotal: existing.paidTotal != null ? existing.paidTotal : existing.subtotal,
+          customerEmail: existing.email
+        });
+        return;
+      }
+      verifyPaidReturn();
+      return;
+    }
     const order = safeOrder(readOrder());
     if (!order || !order.reference) return;
+    if (order.formResult === "paid") {
+      showConfirmPanel("paid");
+      document.title = tf("title.confirm", { ref: order.reference });
+      if ($("paid-reference")) $("paid-reference").textContent = "Payment Confirmed · " + order.reference;
+      renderPaidDetails(order, {
+        reference: order.reference,
+        amountTotal: order.paidTotal != null ? order.paidTotal : order.subtotal,
+        customerEmail: order.email
+      });
+      return;
+    }
+    showConfirmPanel("offline");
     document.title = tf("title.confirm", { ref: order.reference });
     $("order-reference").textContent = tf("confirm.heading", { ref: order.reference });
     const copyStatus = $("copy-status");
@@ -834,6 +1194,7 @@
 
   function validate(form) {
     const payment = form.querySelector('input[name="payment"]:checked');
+    const payMode = selectedPayMode();
     const data = {
       business: form.business.value.trim(),
       contact: form.contact.value.trim(),
@@ -842,7 +1203,10 @@
       address: form.address.value.trim(),
       deliveryDate: form.deliveryDate.value,
       notes: form.notes.value.trim(),
-      payment: payment ? payment.value : ""
+      payMode,
+      payment: payMode === "online"
+        ? "Pay Online (Card, Apple Pay, Google Pay)"
+        : (payment ? payment.value : "")
     };
     const errors = [];
     if (!data.business) errors.push(["business", t("err.business")]);
@@ -858,7 +1222,7 @@
         errors.push(["deliveryDate", t("err.date")]);
       }
     }
-    if (!data.payment) errors.push(["payment", t("err.payment")]);
+    if (payMode === "offline" && !data.payment) errors.push(["payment", t("err.payment")]);
     return { data, errors };
   }
 
@@ -1042,8 +1406,6 @@
           return;
         }
         const button = $("place-order");
-        button.disabled = true;
-        button.textContent = t("form.sending");
         const items = cart.map((item) => {
           const product = bySku.get(item.sku);
           const lineTotal = Number(product.price) * item.qty;
@@ -1057,7 +1419,6 @@
             lineTotal
           };
         });
-        const endpoint = String(cfg.formEndpoint || "").trim();
         const order = {
           reference: makeReference(),
           business: data.business,
@@ -1070,19 +1431,38 @@
           payment: data.payment,
           notes: data.notes,
           items,
-          subtotal: items.reduce((sum, item) => sum + item.lineTotal, 0),
-          formResult: endpoint ? "sending" : "skipped"
+          subtotal: items.reduce((sum, item) => sum + item.lineTotal, 0)
         };
+        if (data.payMode === "online") {
+          await startStripeCheckout(order, button);
+          return;
+        }
+        const endpoint = String(cfg.formEndpoint || "").trim();
+        order.formResult = endpoint ? "sending" : "skipped";
+        button.disabled = true;
+        button.textContent = t("form.sending");
         writeOrder(order);
         writeCart([]);
+        clearPending();
         try {
           await submitFormEndpoint(order);
         } finally {
           button.disabled = false;
-          button.textContent = t("form.place");
+          updatePlaceOrderButton();
         }
-        if (location.hash === "#confirm") applyView(true);
+        if (parseHash().route === "confirm") applyView(true);
         else location.hash = "#confirm";
+      });
+
+      document.querySelectorAll('input[name="payMode"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const payError = $("pay-error");
+          if (payError) {
+            payError.hidden = true;
+            payError.textContent = "";
+          }
+          updatePlaceOrderButton();
+        });
       });
     }
 
@@ -1101,9 +1481,11 @@
     }
 
     if ($("print-order")) $("print-order").addEventListener("click", () => window.print());
+    if ($("print-paid")) $("print-paid").addEventListener("click", () => window.print());
     window.addEventListener("hashchange", () => {
       if (PAGE !== "shop") return;
-      const hash = location.hash.replace(/^#/, "");
+      const parsed = parseHash();
+      const hash = parsed.route;
       const major = hash === "" || hash === "shop" || hash === "cart" || hash === "checkout" || hash === "confirm";
       applyView(major);
       if (hash.indexOf("cat-") === 0 || hash === "catalogue" || hash === "shop" || hash === "") {
@@ -1111,6 +1493,56 @@
         applyFilters();
       }
     });
+  }
+
+  async function startStripeCheckout(order, button) {
+    const payError = $("pay-error");
+    if (payError) {
+      payError.hidden = true;
+      payError.textContent = "";
+    }
+    button.disabled = true;
+    button.textContent = t("form.redirecting");
+    writePending(order);
+    try {
+      const response = await fetch(checkoutApiUrl("/api/create-checkout-session"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          items: order.items.map((item) => ({
+            id: item.sku,
+            qty: item.qty,
+            option: item.option || ""
+          })),
+          customer: {
+            business: order.business,
+            contact: order.contact,
+            phone: order.phone,
+            email: order.email,
+            address: order.address,
+            deliveryDate: order.deliveryDate || "",
+            notes: order.notes || ""
+          },
+          reference: order.reference
+        })
+      });
+      let payload = null;
+      try { payload = await response.json(); } catch (parseError) { payload = null; }
+      if (!response.ok || !payload || !payload.url) {
+        throw new Error((payload && payload.error) || t("pay.onlineError"));
+      }
+      location.href = payload.url;
+    } catch (error) {
+      button.disabled = false;
+      updatePlaceOrderButton();
+      if (payError) {
+        const detail = error && error.message && error.message !== t("pay.onlineError")
+          ? " " + error.message
+          : "";
+        payError.hidden = false;
+        payError.textContent = t("pay.onlineError") + detail;
+      }
+    }
   }
 
   function fillProductOption() {
